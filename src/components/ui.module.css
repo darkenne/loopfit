@@ -1,0 +1,248 @@
+/* ── Button ── */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  border-radius: var(--button-radius);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+.button:active:not(:disabled) { opacity: 0.8; }
+.button.rounded { border-radius: var(--button-radius-rounded); }
+.button.block { width: 100%; }
+.button.grow { flex: 1 1 0; min-width: 0; }
+
+.large { height: var(--button-height-large); padding: 0 var(--button-padding-x-large); }
+.medium { height: var(--button-height-medium); padding: 0 var(--button-padding-x-medium); }
+.small { height: var(--button-height-small); padding: 0 var(--button-padding-x-small); }
+
+.primary { background: var(--button-primary-surface); color: var(--button-primary-text); }
+.secondary { background: var(--button-secondary-surface); color: var(--button-secondary-text); box-shadow: inset 0 0 0 1px var(--button-secondary-border); }
+.accent { background: var(--button-accent-surface); color: var(--button-accent-text); }
+.tonal { background: var(--button-tonal-surface); color: var(--button-tonal-text); }
+.white { background: var(--button-white-surface); color: var(--button-white-text); }
+.ghost { background: transparent; color: var(--text); }
+.button:disabled { background: var(--button-surface-disabled); color: var(--button-text-disabled); box-shadow: none; cursor: default; }
+
+/* ── Tag ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--tag-radius);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tagMedium { height: var(--size-250); padding: var(--space-025) var(--space-075); }
+.tagSmall { height: var(--size-200); padding: var(--space-000) var(--space-050); }
+.tag-neutral { background: var(--tag-neutral-surface); color: var(--tag-neutral-text); }
+.tag-inverse { background: var(--tag-inverse-surface); color: var(--tag-inverse-text); }
+.tag-accentTonal { background: var(--tag-accentTonal-surface); color: var(--tag-accentTonal-text); }
+.tag-accent { background: var(--tag-accent-surface); color: var(--tag-accent-text); }
+.tag-outline { background: var(--surface); color: var(--text-sub); box-shadow: inset 0 0 0 1px var(--border); }
+.tag-successTonal { background: var(--tag-successTonal-surface); color: var(--tag-successTonal-text); }
+.tag-warningTonal { background: var(--tag-warningTonal-surface); color: var(--tag-warningTonal-text); }
+.tag-criticalTonal { background: var(--tag-criticalTonal-surface); color: var(--tag-criticalTonal-text); }
+
+/* ── Chip ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-450);
+  padding: 0 var(--space-175);
+  border-radius: var(--chip-radius);
+  background: var(--chip-surface);
+  color: var(--chip-text);
+  box-shadow: inset 0 0 0 1px var(--chip-border);
+}
+.chipSelected { background: var(--chip-surface-selected); color: var(--chip-text-selected); box-shadow: none; }
+
+/* ── Checkbox / Radio ── */
+.checkbox {
+  width: var(--size-250);
+  height: var(--size-250);
+  border-radius: var(--radius-sm);
+  background: var(--checkbox-surface);
+  box-shadow: inset 0 0 0 1.5px var(--checkbox-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--checkbox-mark);
+  flex-shrink: 0;
+}
+.checkboxChecked { background: var(--checkbox-surface-checked); box-shadow: none; }
+
+.radio {
+  width: var(--size-250);
+  height: var(--size-250);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--border-field);
+  flex-shrink: 0;
+}
+.radioSelected { box-shadow: inset 0 0 0 6px var(--border-selected); }
+
+.checkboxField {
+  display: flex;
+  gap: var(--space-125);
+  width: 100%;
+  padding: var(--space-175) var(--space-200);
+  border-radius: var(--radius-card);
+  background: var(--surface-sub);
+  text-align: left;
+}
+.checkboxField .v { display: flex; flex-direction: column; gap: var(--space-025); min-width: 0; }
+
+/* ── Field (Select / TextField / Textarea) ── */
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-sm);
+  width: 100%;
+  min-height: var(--size-600);
+  padding: var(--space-150) var(--space-175);
+  border-radius: var(--input-radius);
+  background: var(--input-surface);
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+.field:focus-within { box-shadow: inset 0 0 0 1.5px var(--input-border-focus); }
+.fieldContent { display: flex; align-items: center; gap: var(--space-stack-sm); min-width: 0; flex: 1; }
+.fieldContent > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.selectIcon { color: var(--select-icon); }
+.nativeSelect { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0;
+}
+.input::placeholder { color: var(--input-text-placeholder); }
+
+.textarea {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-100);
+  height: 140px;
+  padding: var(--space-175);
+  border-radius: var(--input-radius);
+  background: var(--input-surface);
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+.textarea:focus-within { box-shadow: inset 0 0 0 1.5px var(--input-border-focus); }
+.textarea textarea { flex: 1; border: 0; outline: 0; resize: none; background: transparent; padding: 0; }
+.textarea textarea::placeholder { color: var(--input-text-placeholder); }
+.counter { text-align: right; color: var(--text-minimal); }
+
+/* ── QuantityStepper ── */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-field);
+  flex-shrink: 0;
+}
+.stepper button { width: var(--size-450); height: var(--size-450); display: flex; align-items: center; justify-content: center; color: var(--icon); }
+.stepper button:disabled { color: var(--text-disabled); cursor: default; }
+.stepper output { width: var(--size-500); text-align: center; }
+
+/* ── Swatch / SizeOption ── */
+.swatch {
+  width: var(--size-450);
+  height: var(--size-450);
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.swatch i { width: 30px; height: 30px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.swatchSelected { box-shadow: inset 0 0 0 2px var(--border-selected); }
+.swatchSelected i { width: 26px; height: 26px; }
+
+.sizeOption {
+  flex: 1 1 0;
+  height: var(--size-500);
+  padding: 0 var(--space-150);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border);
+  text-align: center;
+}
+.sizeSelected { background: var(--chip-surface-selected); color: var(--chip-text-selected); box-shadow: none; }
+.sizeOption:disabled { color: var(--text-disabled); cursor: default; }
+
+/* ── InlineNotice / SectionGap ── */
+.inlineNotice {
+  display: flex;
+  gap: var(--space-075);
+  padding: var(--space-100) var(--space-125);
+  border-radius: var(--radius-inner);
+  background: var(--surface-sub);
+  color: var(--text-sub);
+}
+.inlineNotice svg { color: var(--text); margin-top: 2px; }
+.sectionGap { height: var(--section-gap-height); background: var(--section-gap-surface); flex-shrink: 0; }
+
+/* ── SectionHeader ── */
+.sectionHeader { display: flex; align-items: center; justify-content: space-between; gap: var(--space-stack-sm); }
+.sectionTitles { display: flex; flex-direction: column; gap: var(--space-stack-xs); min-width: 0; }
+.sectionLink { color: var(--text-sub); white-space: nowrap; }
+
+/* ── TextLink ── */
+.textLink { display: inline-flex; align-items: center; gap: var(--space-025); color: var(--text-sub); }
+.textLinkOnImage { color: var(--text-on); }
+
+/* ── Badge / PageIndicator ── */
+.badge {
+  min-width: var(--size-200);
+  height: var(--size-200);
+  padding: 0 var(--space-050);
+  border-radius: var(--radius-full);
+  background: var(--surface-accent-primary);
+  color: var(--text-on-accent);
+  box-shadow: 0 0 0 1.5px var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pageIndicator {
+  display: inline-flex;
+  padding: var(--space-050) var(--space-125);
+  border-radius: var(--radius-full);
+  background: var(--surface-transparent);
+  box-shadow: inset 0 0 0 1px var(--page-indicator-border), 0 2px 8px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(var(--blur-150));
+  backdrop-filter: blur(var(--blur-150));
+  color: var(--text);
+}
+
+/* ── ExpandToggle ── */
+.expandToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-stack-xs);
+  width: 100%;
+  height: var(--size-600);
+  border-radius: var(--button-radius);
+  background: var(--button-tonal-surface);
+  color: var(--button-tonal-text);
+}
+
+/* ── SummaryRow / Price ── */
+.summaryRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-stack-sm); }
+.summaryLabel { display: flex; align-items: center; gap: var(--space-075); min-width: 0; }
+.price { display: inline-flex; align-items: baseline; gap: var(--space-stack-xs); }
+.priceRate { color: var(--price-sale-text); }
+.priceAmount { color: var(--price-text); }

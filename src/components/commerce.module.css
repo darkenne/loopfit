@@ -1,0 +1,134 @@
+/* ── PaymentOption ── */
+.paymentOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-md);
+  width: 100%;
+  padding: var(--space-175) var(--space-200);
+  border-radius: var(--payment-option-radius);
+  background: var(--payment-option-surface);
+  box-shadow: inset 0 0 0 1px var(--payment-option-border);
+  text-align: left;
+}
+.paymentSelected { box-shadow: inset 0 0 0 1.5px var(--payment-option-border-selected); }
+.paymentInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
+.paymentName { display: flex; align-items: center; gap: var(--space-075); }
+.paymentAmount { color: var(--price-text); white-space: nowrap; }
+.paymentAmountAccent { color: var(--payment-option-amount-text-accent); }
+
+/* ── CardItem ── */
+.cardItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-md);
+  width: 232px;
+  flex-shrink: 0;
+  padding: var(--space-200);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  text-align: left;
+  scroll-snap-align: start;
+}
+.cardItemSelected { box-shadow: inset 0 0 0 1.5px var(--border-selected); }
+.cardArt { position: relative; width: 30px; height: var(--size-600); border-radius: var(--radius-2xs); flex-shrink: 0; }
+.cardArt::after { content: ''; position: absolute; left: 4px; top: 6px; width: 8px; height: 6px; border-radius: 1px; background: var(--amber-300); }
+.cardText { display: flex; flex-direction: column; gap: var(--space-stack-xs); min-width: 0; }
+
+/* ── BenefitNotice ── */
+.benefitNotice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-md);
+  padding: var(--space-175) var(--space-200);
+  border-radius: var(--radius-card);
+  background: var(--benefit-notice-highlight-surface);
+}
+.benefitIcon {
+  width: var(--size-400);
+  height: var(--size-400);
+  border-radius: var(--radius-full);
+  background: var(--surface-highlight-primary);
+  color: var(--text-on);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.benefitText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
+
+/* ── AddressCard ── */
+.addressCard {
+  display: flex;
+  gap: var(--space-stack-md);
+  width: 100%;
+  padding: var(--space-200);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  text-align: left;
+}
+.addressSelected { box-shadow: inset 0 0 0 1.5px var(--border-selected); }
+.addressInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-stack-xs); }
+.addressName { display: flex; align-items: center; gap: var(--space-075); }
+
+/* ── ProductCard ── */
+.productCard { display: flex; flex-direction: column; gap: var(--space-125); min-width: 0; }
+.productCardScroll { width: 150px; flex-shrink: 0; scroll-snap-align: start; }
+.productImage {
+  position: relative;
+  aspect-ratio: 165 / 206;
+  border-radius: var(--product-card-image-radius);
+  background: var(--product-card-image-surface);
+  overflow: hidden;
+}
+.productImage img { width: 100%; height: 100%; object-fit: cover; }
+.productBadge { position: absolute; left: var(--space-100); top: var(--space-100); display: inline-flex; }
+.productWish {
+  position: absolute;
+  right: var(--space-100);
+  top: var(--space-100);
+  width: var(--product-card-wish-size);
+  height: var(--product-card-wish-size);
+  border-radius: var(--radius-full);
+  background: var(--product-card-wish-surface);
+  box-shadow: inset 0 0 0 1px var(--product-card-wish-border), 0 2px 8px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(var(--blur-150));
+  backdrop-filter: blur(var(--blur-150));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon);
+}
+.productWishOn { color: var(--icon-critical); }
+.productWishOn svg path { fill: currentColor; }
+.productInfo { display: flex; flex-direction: column; gap: var(--space-stack-xs); }
+.productName { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.productBenefit { display: flex; align-items: center; gap: var(--space-stack-xs); color: var(--price-sale-text); }
+.productRating { display: flex; align-items: center; gap: var(--space-025); color: var(--text-minimal); }
+.star { color: var(--rating-icon); }
+
+/* ── ProductRow ── */
+.productRow { display: flex; align-items: center; gap: var(--space-stack-md); height: var(--space-1000); }
+.rank { width: var(--size-150); color: var(--text); flex-shrink: 0; }
+.rowThumb { width: 60px; height: 75px; border-radius: var(--radius-image); background: var(--product-card-image-surface); object-fit: cover; flex-shrink: 0; }
+.rowInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
+.trend { display: inline-flex; align-items: center; gap: var(--space-025); color: var(--text-minimal); }
+.trend svg { color: var(--icon-sub); }
+
+/* ── PromoCard ── */
+.promoCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-md);
+  width: 272px;
+  flex-shrink: 0;
+  padding: var(--space-150) var(--space-175) var(--space-150) var(--space-150);
+  border-radius: var(--radius-card);
+  background: var(--surface-sub);
+  text-align: left;
+  scroll-snap-align: start;
+}
+.promoThumb { width: var(--size-700); height: var(--size-700); border-radius: var(--radius-image); object-fit: cover; flex-shrink: 0; }
+.promoText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
+.promoChevron { color: var(--icon-sub); }

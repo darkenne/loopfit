@@ -1,0 +1,132 @@
+/* ── Page ── */
+.page { display: flex; flex-direction: column; min-height: 100dvh; background: var(--bg); }
+.pageBody { flex: 1; display: flex; flex-direction: column; }
+.ctaSpacer { height: calc(var(--size-650) + var(--space-150) * 2 + env(safe-area-inset-bottom)); flex-shrink: 0; }
+.tabSpacer { height: calc(60px + env(safe-area-inset-bottom)); flex-shrink: 0; }
+
+/* ── DemoBanner ── */
+.demoBanner {
+  padding: var(--space-075) var(--space-gutter);
+  background: var(--surface-inverse);
+  color: var(--text-on);
+  text-align: center;
+}
+
+/* ── TopNav ── */
+.topNav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-700);
+  padding: 0 var(--space-gutter);
+  background: var(--top-nav-surface);
+}
+.navSide { display: flex; align-items: center; width: var(--size-700); }
+.navRight { display: flex; align-items: center; gap: var(--space-200); justify-content: flex-end; }
+.navBtn { display: inline-flex; color: var(--icon); }
+.cart { position: relative; display: inline-flex; color: var(--icon); }
+.cart > span { position: absolute; left: 13px; top: -5px; }
+.logo { color: var(--text-brand); }
+
+/* ── TabBar ── */
+.tabBar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--app-width);
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-125) var(--space-300) calc(var(--space-125) + env(safe-area-inset-bottom));
+  background: var(--tab-bar-surface);
+  border-top: 1px solid var(--tab-bar-border);
+}
+.tab { display: flex; flex-direction: column; align-items: center; gap: var(--space-stack-xs); width: var(--size-700); color: var(--tab-bar-text-inactive); }
+.tab svg { color: var(--icon); }
+.tabActive { color: var(--tab-bar-text-active); }
+
+/* ── BottomCTA ── */
+.bottomCta {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--app-width);
+  z-index: 20;
+  display: flex;
+  gap: var(--space-stack-sm);
+  padding: var(--space-150) var(--space-gutter) calc(var(--space-150) + env(safe-area-inset-bottom));
+  background: var(--bottom-cta-surface);
+  box-shadow: var(--elevation-top);
+}
+.wish {
+  width: var(--size-650);
+  height: var(--size-650);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--button-radius);
+  background: var(--button-secondary-surface);
+  box-shadow: inset 0 0 0 1px var(--button-secondary-border);
+  color: var(--icon);
+}
+.wishOn { color: var(--icon-critical); }
+.wishOn svg path { fill: currentColor; }
+
+/* ── BottomSheet ── */
+.sheetRoot {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--app-width);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.overlay { position: absolute; inset: 0; background: var(--sheet-overlay-surface); animation: fade 0.25s ease-out; }
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xl);
+  max-height: 92dvh;
+  padding: var(--space-150) var(--space-gutter) calc(var(--space-250) + env(safe-area-inset-bottom));
+  background: var(--sheet-surface);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheetHeader { display: flex; flex-direction: column; align-items: center; gap: var(--space-stack-lg); flex-shrink: 0; }
+.handle { width: var(--size-500); height: var(--space-050); border-radius: var(--radius-2xs); background: var(--border); }
+.sheetTitle { align-self: stretch; color: var(--text); }
+.sheetBody { display: flex; flex-direction: column; gap: var(--space-stack-xl); overflow-y: auto; min-height: 0; }
+.sheetActions { display: flex; flex-direction: column; gap: var(--space-stack-sm); flex-shrink: 0; }
+.sheetActionsInline { flex-direction: row; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes slideUp { from { transform: translateY(100%); } }
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: calc(var(--app-width) - var(--space-gutter) * 2);
+  padding: var(--space-150) var(--space-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-inverse);
+  color: var(--text-on);
+  box-shadow: var(--elevation-md);
+  animation: toastIn 0.25s ease-out;
+  text-align: center;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } }

@@ -1,0 +1,28 @@
+.selectAll { display: flex; align-items: center; gap: var(--space-stack-sm); padding: var(--space-150) var(--space-gutter); }
+.selectAll > span { flex: 1; }
+.line { height: 1px; background: var(--border); }
+
+.items { display: flex; flex-direction: column; gap: var(--space-250); padding: var(--space-250) var(--space-gutter); }
+.item { display: flex; gap: var(--space-stack-md); }
+.item img { width: var(--size-900); height: var(--size-900); border-radius: var(--radius-image); object-fit: cover; background: var(--surface-placeholder); flex-shrink: 0; }
+.itemInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-025); }
+
+.section { display: flex; flex-direction: column; gap: var(--space-stack-md); padding: var(--space-250) var(--space-gutter); }
+.head { display: flex; flex-direction: column; gap: var(--space-025); }
+.rows { display: flex; flex-direction: column; gap: var(--space-stack-lg); padding: var(--space-inset-card); border-radius: var(--radius-card); background: var(--surface-sub); }
+.row { display: flex; justify-content: space-between; gap: var(--space-stack-sm); }
+.rowLabel { display: inline-flex; align-items: center; gap: var(--space-075); align-self: flex-start; }
+.rowValue { display: flex; flex-direction: column; align-items: flex-end; }
+
+.nudge { display: flex; flex-direction: column; gap: var(--space-125); padding: var(--space-inset-card); border-radius: var(--radius-card); background: var(--surface-highlight-secondary); }
+.progress { height: var(--space-075); border-radius: var(--radius-full); background: var(--border); overflow: hidden; }
+.progress i { display: block; height: 100%; border-radius: 3px; background: var(--threshold-progress-fill-surface); transition: width 0.4s ease; }
+.progressLabel { display: flex; justify-content: space-between; }
+.addon { display: flex; align-items: center; gap: var(--space-stack-md); padding: var(--space-150); border-radius: var(--radius-inner); background: var(--surface); }
+.addon img { width: var(--size-600); height: var(--size-600); border-radius: var(--radius-image); object-fit: cover; }
+.addon > span { flex: 1; display: flex; flex-direction: column; gap: var(--space-025); }
+
+.summary { display: flex; flex-direction: column; gap: var(--space-125); padding: var(--space-250) var(--space-gutter); }
+.totalRow { display: flex; align-items: center; justify-content: space-between; }
+
+.empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-stack-lg); padding: var(--space-1000) var(--space-gutter); text-align: center; }

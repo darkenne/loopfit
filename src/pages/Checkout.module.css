@@ -1,0 +1,46 @@
+.section { display: flex; flex-direction: column; gap: var(--space-stack-md); padding: var(--space-250) var(--space-gutter); }
+.sectionLoose { gap: var(--space-stack-lg); }
+.sectionPay { gap: var(--space-stack-xl); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-stack-sm); }
+.group { display: flex; flex-direction: column; gap: var(--space-stack-sm); }
+.list { display: flex; flex-direction: column; gap: var(--space-stack-md); }
+.top { display: flex; flex-direction: column; gap: var(--space-stack-md); }
+
+.item { display: flex; gap: var(--space-stack-md); }
+.item img { width: var(--size-700); height: var(--size-700); border-radius: var(--radius-image); object-fit: cover; background: var(--surface-placeholder); flex-shrink: 0; }
+.item div { display: flex; flex-direction: column; gap: var(--space-025); min-width: 0; }
+
+/* BestCombo */
+.combo { display: flex; flex-direction: column; gap: var(--space-stack-md); padding: var(--space-250); border-radius: var(--radius-card); background: var(--benefit-notice-highlight-surface); }
+.comboTitle { display: inline-flex; align-items: center; gap: var(--space-stack-sm); min-width: 0; }
+.pct { width: var(--size-300); height: var(--size-300); border-radius: var(--radius-full); background: var(--surface-highlight-primary); color: var(--text-on); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.saving { padding: var(--space-050) var(--space-100); border-radius: var(--radius-full); background: var(--surface-highlight-primary); color: var(--text-on); white-space: nowrap; }
+.comboTotal { display: flex; flex-direction: column; gap: var(--space-stack-lg); padding: var(--space-075) 0 var(--space-125); }
+.comboLine { height: 1px; background: var(--border-highlight); }
+.condition { display: flex; gap: var(--space-075); padding: var(--space-100) var(--space-125); border-radius: var(--radius-inner); background: var(--surface); color: var(--text-sub); }
+.condition svg { color: var(--text); margin-top: 2px; }
+
+/* 직접 고르기 */
+.direct { border-radius: var(--radius-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.directRow { display: flex; align-items: center; gap: var(--space-stack-sm); padding: var(--space-175) var(--space-200); }
+.directRow + .directRow { border-top: 1px solid var(--border-sub); }
+.directRow > span { flex: 1; display: flex; flex-direction: column; gap: var(--space-025); }
+
+/* card picker */
+.picker { display: flex; flex-direction: column; gap: var(--space-stack-md); padding: var(--space-inset-card); border-radius: var(--radius-card); background: var(--surface-sub); overflow: hidden; }
+.cards { display: flex; gap: var(--space-stack-sm); margin: 0 calc(var(--space-inset-card) * -1); padding: 0 var(--space-inset-card); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--space-inset-card); }
+
+/* summary */
+.note { padding: var(--space-150); border-radius: var(--radius-inner); background: var(--benefit-notice-neutral-surface); color: var(--text-sub); }
+.line { height: 1px; background: var(--border); }
+.undo { flex-shrink: 0; }
+
+.request { display: flex; flex-direction: column; gap: var(--space-stack-sm); }
+.sheetList { display: flex; flex-direction: column; gap: var(--space-stack-md); }
+
+/* 새 배송지 */
+.form { display: flex; flex-direction: column; gap: var(--space-stack-xl); padding: var(--space-300) var(--space-gutter); }
+.fieldGroup { display: flex; flex-direction: column; gap: var(--space-stack-sm); }
+.zip { display: flex; gap: var(--space-stack-sm); }
+.zip > label { flex: 1; }
+.zip button { height: var(--size-600); }

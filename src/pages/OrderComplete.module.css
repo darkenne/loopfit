@@ -1,0 +1,9 @@
+.hero { display: flex; flex-direction: column; align-items: center; gap: var(--space-stack-lg); padding: var(--space-section) var(--space-gutter); text-align: center; }
+.statusIcon { width: var(--size-700); height: var(--size-700); border-radius: var(--radius-full); background: var(--surface-success-secondary); color: var(--icon-success); display: inline-flex; align-items: center; justify-content: center; }
+.text { display: flex; flex-direction: column; gap: var(--space-stack-xs); }
+.result { display: flex; flex-direction: column; gap: var(--space-125); padding: var(--space-250) var(--space-gutter); }
+.line { height: 1px; background: var(--border); }
+.totalRow { display: flex; align-items: center; justify-content: space-between; }
+.confirm { padding: var(--space-150); border-radius: var(--radius-inner); white-space: pre-line; }
+.ok { background: var(--surface-success-secondary); color: var(--text-success); }
+.warn { background: var(--surface-warning-secondary); color: var(--text-warning); }

@@ -1,0 +1,444 @@
+/*
+ * LOOPFIT design tokens
+ * Figma Variables(Primitive → Semantic → Component)를 그대로 옮긴 파일이에요.
+ * 토큰 이름은 Figma의 마지막 경로 이름과 같아요. 예: color/gray/gray-900 → --gray-900
+ */
+:root {
+  /* ───────── Primitive · color ───────── */
+  --gray-white: #ffffff;
+  --gray-025: #fafafa;
+  --gray-050: #f5f5f5;
+  --gray-100: #ececec;
+  --gray-150: #e3e3e3;
+  --gray-200: #d8d8d8;
+  --gray-300: #bebebe;
+  --gray-400: #949494;
+  --gray-500: #757575;
+  --gray-600: #5f5f5f;
+  --gray-700: #494949;
+  --gray-800: #343434;
+  --gray-900: #222222;
+  --gray-950: #141414;
+
+  --alpha-black-50: rgba(0, 0, 0, 0.5);
+  --alpha-black-30: rgba(0, 0, 0, 0.3);
+  --alpha-white-70: rgba(255, 255, 255, 0.7);
+  --alpha-white-55: rgba(255, 255, 255, 0.55);
+  --alpha-white-85: rgba(255, 255, 255, 0.85);
+  --alpha-white-8: rgba(255, 255, 255, 0.08);
+
+  --cobalt-025: #f8fbff;
+  --cobalt-050: #eff6ff;
+  --cobalt-100: #e2edff;
+  --cobalt-150: #d4e5ff;
+  --cobalt-200: #c4daff;
+  --cobalt-300: #9bc0ff;
+  --cobalt-400: #5791ff;
+  --cobalt-500: #246aff;
+  --cobalt-600: #0f4ee7;
+  --cobalt-700: #0d3aba;
+  --cobalt-800: #0a2889;
+  --cobalt-900: #071a5c;
+  --cobalt-950: #040f3a;
+
+  --red-025: #fff9f9;
+  --red-050: #fff2f1;
+  --red-100: #ffe7e4;
+  --red-150: #ffdbd8;
+  --red-200: #ffcdc8;
+  --red-300: #ffa8a2;
+  --red-400: #ff5a5c;
+  --red-500: #e22538;
+  --red-600: #c00026;
+  --red-700: #97001d;
+  --red-800: #6f0013;
+  --red-900: #4c000a;
+  --red-950: #300205;
+
+  --orange-025: #fff9f6;
+  --orange-050: #fff3ec;
+  --orange-100: #ffe8db;
+  --orange-150: #ffddcb;
+  --orange-200: #ffceb6;
+  --orange-300: #ffaa81;
+  --orange-400: #ef6d1e;
+  --orange-500: #c65100;
+  --orange-600: #a33f00;
+  --orange-700: #812f00;
+  --orange-800: #5f1f00;
+  --orange-900: #411200;
+  --orange-950: #2b0800;
+
+  --amber-025: #fffaef;
+  --amber-050: #fff4dd;
+  --amber-100: #ffeac2;
+  --amber-150: #ffdfa8;
+  --amber-200: #fed288;
+  --amber-300: #f2b349;
+  --amber-400: #c78700;
+  --amber-500: #a16900;
+  --amber-600: #865400;
+  --amber-700: #6a4000;
+  --amber-800: #4d2c00;
+  --amber-900: #351b00;
+  --amber-950: #220f00;
+
+  --green-025: #f2fdf4;
+  --green-050: #e6faea;
+  --green-100: #d0f5d9;
+  --green-150: #bbf0c9;
+  --green-200: #a2e8b6;
+  --green-300: #70d291;
+  --green-400: #10a95d;
+  --green-500: #008749;
+  --green-600: #006e3b;
+  --green-700: #00552c;
+  --green-800: #003d1e;
+  --green-900: #002812;
+  --green-950: #001809;
+
+  --teal-025: #f1fdfc;
+  --teal-050: #e3faf8;
+  --teal-100: #ccf4f2;
+  --teal-150: #b4eeeb;
+  --teal-200: #9ae6e3;
+  --teal-300: #60cfce;
+  --teal-400: #00a4a5;
+  --teal-500: #008384;
+  --teal-600: #006a6c;
+  --teal-700: #005254;
+  --teal-800: #003a3c;
+  --teal-900: #002628;
+  --teal-950: #001718;
+
+  --violet-025: #fbfaff;
+  --violet-050: #f6f4ff;
+  --violet-100: #eeeaff;
+  --violet-150: #e5e0ff;
+  --violet-200: #dbd3ff;
+  --violet-300: #c3b5ff;
+  --violet-400: #9f7eff;
+  --violet-500: #8456f0;
+  --violet-600: #6d3fd0;
+  --violet-700: #542ea7;
+  --violet-800: #3c207a;
+  --violet-900: #271552;
+  --violet-950: #160c34;
+
+  --pink-025: #fff9fb;
+  --pink-050: #fff2f7;
+  --pink-100: #ffe6ef;
+  --pink-150: #ffdae8;
+  --pink-200: #ffcadf;
+  --pink-300: #ffa3ca;
+  --pink-400: #f45ba5;
+  --pink-500: #d43186;
+  --pink-600: #b4156e;
+  --pink-700: #8f0655;
+  --pink-800: #69043d;
+  --pink-900: #460427;
+  --pink-950: #2c0317;
+
+  /* ───────── Primitive · space (8px = 100) ───────── */
+  --space-000: 0px;
+  --space-025: 2px;
+  --space-050: 4px;
+  --space-075: 6px;
+  --space-100: 8px;
+  --space-125: 10px;
+  --space-150: 12px;
+  --space-175: 14px;
+  --space-200: 16px;
+  --space-250: 20px;
+  --space-300: 24px;
+  --space-350: 28px;
+  --space-400: 32px;
+  --space-500: 40px;
+  --space-600: 48px;
+  --space-700: 56px;
+  --space-800: 64px;
+  --space-1000: 80px;
+
+  /* ───────── Primitive · size ───────── */
+  --size-150: 12px;
+  --size-175: 14px;
+  --size-200: 16px;
+  --size-225: 18px;
+  --size-250: 20px;
+  --size-300: 24px;
+  --size-350: 28px;
+  --size-400: 32px;
+  --size-450: 36px;
+  --size-500: 40px;
+  --size-550: 44px;
+  --size-600: 48px;
+  --size-650: 52px;
+  --size-700: 56px;
+  --size-800: 64px;
+  --size-900: 72px;
+
+  /* ───────── Primitive · radius / border / blur ───────── */
+  --radius-none: 0px;
+  --radius-2xs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+  --border-sm: 1px;
+  --border-md: 2px;
+  --blur-150: 12px;
+
+  /* ───────── Primitive · typo ───────── */
+  --typo-fontFamily-base: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --typo-fontFamily-code: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --typo-fontSize-2xs: 10px;
+  --typo-fontSize-xs: 11px;
+  --typo-fontSize-sm: 12px;
+  --typo-fontSize-md: 13px;
+  --typo-fontSize-lg: 14px;
+  --typo-fontSize-xl: 16px;
+  --typo-fontSize-2xl: 18px;
+  --typo-fontSize-3xl: 20px;
+  --typo-fontSize-4xl: 24px;
+  --typo-fontSize-5xl: 28px;
+  --typo-fontSize-6xl: 32px;
+  --typo-fontSize-7xl: 40px;
+
+  --typo-lineHeight-2xs: 14px;
+  --typo-lineHeight-xs: 16px;
+  --typo-lineHeight-sm: 18px;
+  --typo-lineHeight-md: 20px;
+  --typo-lineHeight-lg: 22px;
+  --typo-lineHeight-xl: 24px;
+  --typo-lineHeight-2xl: 26px;
+  --typo-lineHeight-3xl: 28px;
+  --typo-lineHeight-4xl: 32px;
+  --typo-lineHeight-5xl: 36px;
+  --typo-lineHeight-6xl: 40px;
+  --typo-lineHeight-7xl: 44px;
+  --typo-lineHeight-8xl: 52px;
+
+  --typo-fontWeight-regular: 400;
+  --typo-fontWeight-medium: 500;
+  --typo-fontWeight-semibold: 600;
+
+  --typo-letterSpacing-2xs: 0px;
+  --typo-letterSpacing-xs: 0px;
+  --typo-letterSpacing-sm: -0.12px;
+  --typo-letterSpacing-md: -0.13px;
+  --typo-letterSpacing-lg: -0.14px;
+  --typo-letterSpacing-xl: -0.16px;
+  --typo-letterSpacing-2xl: -0.18px;
+  --typo-letterSpacing-3xl: -0.2px;
+  --typo-letterSpacing-4xl: -0.36px;
+  --typo-letterSpacing-5xl: -0.56px;
+  --typo-letterSpacing-6xl: -0.64px;
+  --typo-letterSpacing-7xl: -0.8px;
+  --typo-letterSpacing-wide-xs: 0.44px;
+  --typo-letterSpacing-wide-sm: 0.48px;
+  --typo-letterSpacing-wide-lg: 0.28px;
+
+  /* ───────── Semantic · text ───────── */
+  --text: var(--gray-900);
+  --text-sub: var(--gray-600);
+  --text-minimal: var(--gray-500);
+  --text-disabled: var(--gray-300);
+  --text-on: var(--gray-white);
+  --text-accent: var(--cobalt-600);
+  --text-brand: var(--gray-900);
+  --text-on-accent: var(--gray-white);
+  --text-critical: var(--red-600);
+  --text-warning: var(--amber-600);
+  --text-success: var(--green-600);
+  --text-rating: var(--amber-300);
+  --text-on-image: var(--gray-white);
+  --text-on-image-sub: var(--alpha-white-85);
+
+  /* ───────── Semantic · surface ───────── */
+  --bg: var(--gray-white);
+  --surface: var(--gray-white);
+  --surface-sub: var(--gray-050);
+  --surface-minimal: var(--gray-025);
+  --surface-container: var(--gray-100);
+  --surface-inverse: var(--gray-900);
+  --surface-highlight-secondary: var(--gray-050);
+  --surface-highlight-primary: var(--gray-900);
+  --surface-accent-secondary: var(--cobalt-050);
+  --surface-accent-primary: var(--cobalt-500);
+  --surface-critical-secondary: var(--red-050);
+  --surface-critical-primary: var(--red-500);
+  --surface-warning-secondary: var(--amber-050);
+  --surface-warning-primary: var(--amber-500);
+  --surface-success-secondary: var(--green-050);
+  --surface-success-primary: var(--green-500);
+  --surface-placeholder: var(--gray-100);
+  --surface-transparent: var(--alpha-white-55);
+  --overlay: var(--alpha-black-50);
+
+  /* ───────── Semantic · border ───────── */
+  --border: var(--gray-200);
+  --border-sub: var(--gray-100);
+  --border-selected: var(--gray-900);
+  --border-highlight: var(--gray-200);
+  --border-field: var(--gray-300);
+  --border-transparent: var(--alpha-white-70);
+  --border-transparent-sub: var(--alpha-white-8);
+  --border-accent: var(--cobalt-400);
+  --border-critical: var(--red-400);
+  --border-warning: var(--amber-400);
+  --border-success: var(--green-400);
+
+  /* ───────── Semantic · action / icon ───────── */
+  --action-primary: var(--gray-900);
+  --action-primary-disabled: var(--gray-200);
+  --action-secondary: var(--gray-white);
+  --action-accent: var(--cobalt-600);
+  --action-critical: var(--red-500);
+  --action-white: var(--gray-white);
+  --icon: var(--gray-900);
+  --icon-sub: var(--gray-500);
+  --icon-minimal: var(--gray-400);
+  --icon-accent: var(--cobalt-500);
+  --icon-critical: var(--red-500);
+  --icon-warning: var(--amber-500);
+  --icon-success: var(--green-500);
+
+  /* ───────── Semantic · radius / space / typo ───────── */
+  --radius-control: var(--radius-lg);
+  --radius-card: var(--radius-lg);
+  --radius-chip: var(--radius-full);
+  --radius-tag: var(--radius-xs);
+  --radius-sheet: var(--radius-2xl);
+  --radius-image: var(--radius-md);
+  --radius-banner: var(--radius-xl);
+  --radius-inner: var(--radius-md);
+  --space-gutter: var(--space-250);
+  --space-section: var(--space-400);
+  --space-inset-card: var(--space-200);
+  --space-stack-xs: var(--space-050);
+  --space-stack-sm: var(--space-100);
+  --space-stack-md: var(--space-150);
+  --space-stack-lg: var(--space-200);
+  --space-stack-xl: var(--space-300);
+  --typo-fontFamily-body: var(--typo-fontFamily-base);
+  --typo-fontFamily-accent: var(--typo-fontFamily-code);
+
+  /* ───────── Component ───────── */
+  --button-primary-surface: var(--action-primary);
+  --button-primary-text: var(--text-on);
+  --button-secondary-surface: var(--action-secondary);
+  --button-secondary-border: var(--border);
+  --button-secondary-text: var(--text);
+  --button-accent-surface: var(--action-accent);
+  --button-accent-text: var(--text-on);
+  --button-tonal-surface: var(--surface-container);
+  --button-tonal-text: var(--text);
+  --button-white-surface: var(--action-white);
+  --button-white-text: var(--text);
+  --button-surface-disabled: var(--action-primary-disabled);
+  --button-text-disabled: var(--text-minimal);
+  --button-radius: var(--radius-control);
+  --button-radius-rounded: var(--radius-chip);
+  --button-gap: var(--space-stack-xs);
+  --button-height-large: var(--size-650);
+  --button-height-medium: var(--size-550);
+  --button-height-small: var(--size-400);
+  --button-padding-x-large: var(--space-250);
+  --button-padding-x-medium: var(--space-200);
+  --button-padding-x-small: var(--space-150);
+
+  --tag-neutral-surface: var(--surface-container);
+  --tag-neutral-text: var(--text-sub);
+  --tag-inverse-surface: var(--surface-inverse);
+  --tag-inverse-text: var(--text-on);
+  --tag-accentTonal-surface: var(--surface-accent-secondary);
+  --tag-accentTonal-text: var(--text-accent);
+  --tag-accent-surface: var(--surface-accent-primary);
+  --tag-accent-text: var(--text-on-accent);
+  --tag-successTonal-surface: var(--surface-success-secondary);
+  --tag-successTonal-text: var(--text-success);
+  --tag-warningTonal-surface: var(--surface-warning-secondary);
+  --tag-warningTonal-text: var(--text-warning);
+  --tag-criticalTonal-surface: var(--surface-critical-secondary);
+  --tag-criticalTonal-text: var(--text-critical);
+  --tag-radius: var(--radius-tag);
+
+  --chip-surface: var(--surface);
+  --chip-border: var(--border);
+  --chip-text: var(--text);
+  --chip-surface-selected: var(--action-primary);
+  --chip-text-selected: var(--text-on);
+  --chip-radius: var(--radius-chip);
+
+  --card-surface: var(--surface);
+  --card-border: var(--border);
+  --card-radius: var(--radius-card);
+  --card-padding: var(--space-inset-card);
+
+  --product-card-image-radius: var(--radius-image);
+  --product-card-image-surface: var(--surface-placeholder);
+  --product-card-wish-surface: var(--surface-transparent);
+  --product-card-wish-border: var(--border-transparent-sub);
+  --product-card-wish-size: var(--size-350);
+  --price-text: var(--text);
+  --price-sale-text: var(--text-accent);
+  --price-original-text: var(--text-minimal);
+  --rating-icon: var(--text-rating);
+
+  --payment-option-surface: var(--surface);
+  --payment-option-border: var(--border);
+  --payment-option-border-selected: var(--border-selected);
+  --payment-option-amount-text-accent: var(--text-accent);
+  --payment-option-radius: var(--radius-card);
+
+  --benefit-notice-highlight-surface: var(--surface-highlight-secondary);
+  --benefit-notice-highlight-icon: var(--text-accent);
+  --benefit-notice-neutral-surface: var(--surface-sub);
+  --threshold-progress-track-surface: var(--surface-container);
+  --threshold-progress-fill-surface: var(--surface-highlight-primary);
+
+  --input-surface: var(--surface);
+  --input-border: var(--border-field);
+  --input-border-focus: var(--border-selected);
+  --input-text-placeholder: var(--text-minimal);
+  --input-radius: var(--radius-card);
+  --select-icon: var(--icon-sub);
+
+  --checkbox-surface: var(--surface);
+  --checkbox-border: var(--border-field);
+  --checkbox-surface-checked: var(--action-primary);
+  --checkbox-mark: var(--text-on);
+  --checkbox-surface-disabled: var(--surface-sub);
+  --checkbox-border-disabled: var(--border);
+  --checkbox-surface-checked-disabled: var(--action-primary-disabled);
+  --checkbox-mark-disabled: var(--text-on);
+
+  --top-nav-surface: var(--bg);
+  --tab-bar-surface: var(--bg);
+  --tab-bar-text-active: var(--text);
+  --tab-bar-text-inactive: var(--text-minimal);
+  --tab-bar-border: var(--border-sub);
+  --bottom-cta-surface: var(--bg);
+  --bottom-cta-border: var(--border-sub);
+  --tabs-text-active: var(--text);
+  --tabs-text-inactive: var(--text-minimal);
+  --tabs-indicator: var(--border-selected);
+  --sheet-surface: var(--surface);
+  --sheet-radius: var(--radius-sheet);
+  --sheet-overlay-surface: var(--overlay);
+  --section-gap-surface: var(--surface-sub);
+  --section-gap-height: var(--size-150);
+  --banner-radius: var(--radius-banner);
+  --page-indicator-border: var(--border-transparent-sub);
+
+  /* ───────── Effect styles ───────── */
+  --elevation-xs: 0 1px 2px rgba(13, 15, 18, 0.06);
+  --elevation-sm: 0 2px 8px rgba(13, 15, 18, 0.06), 0 1px 2px rgba(13, 15, 18, 0.04);
+  --elevation-md: 0 8px 24px rgba(13, 15, 18, 0.08), 0 2px 6px rgba(13, 15, 18, 0.04);
+  --elevation-lg: 0 16px 40px rgba(13, 15, 18, 0.12), 0 4px 12px rgba(13, 15, 18, 0.06);
+  --elevation-top: 0 -4px 16px rgba(13, 15, 18, 0.06);
+}

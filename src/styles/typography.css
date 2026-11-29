@@ -1,0 +1,58 @@
+/* Figma Text Styles → 유틸리티 클래스. 이름은 스타일의 마지막 경로와 같아요 (heading/heading-lg → .t-heading-lg) */
+.t-heading-3xl, .t-heading-2xl, .t-heading-xl, .t-heading-lg, .t-heading-md, .t-heading-sm,
+.t-subtitle-lg, .t-subtitle-md, .t-subtitle-sm, .t-subtitle-xs,
+.t-price-lg, .t-price-md, .t-price-sm {
+  font-family: var(--typo-fontFamily-body);
+  font-weight: var(--typo-fontWeight-semibold);
+}
+
+.t-body-lg, .t-body-md, .t-body-sm, .t-body-xs, .t-body-2xs {
+  font-family: var(--typo-fontFamily-body);
+  font-weight: var(--typo-fontWeight-regular);
+}
+
+.t-body-md-strong, .t-body-sm-strong {
+  font-family: var(--typo-fontFamily-body);
+  font-weight: var(--typo-fontWeight-medium);
+}
+
+.t-heading-3xl { font-size: var(--typo-fontSize-6xl); line-height: var(--typo-lineHeight-6xl); letter-spacing: var(--typo-letterSpacing-6xl); }
+.t-heading-2xl { font-size: var(--typo-fontSize-5xl); line-height: var(--typo-lineHeight-5xl); letter-spacing: var(--typo-letterSpacing-5xl); }
+.t-heading-xl { font-size: var(--typo-fontSize-4xl); line-height: var(--typo-lineHeight-4xl); letter-spacing: var(--typo-letterSpacing-4xl); }
+.t-heading-lg { font-size: var(--typo-fontSize-3xl); line-height: var(--typo-lineHeight-3xl); letter-spacing: var(--typo-letterSpacing-3xl); }
+.t-heading-md { font-size: var(--typo-fontSize-2xl); line-height: var(--typo-lineHeight-2xl); letter-spacing: var(--typo-letterSpacing-2xl); }
+.t-heading-sm { font-size: var(--typo-fontSize-xl); line-height: var(--typo-lineHeight-xl); letter-spacing: var(--typo-letterSpacing-xl); }
+
+.t-subtitle-lg { font-size: var(--typo-fontSize-xl); line-height: var(--typo-lineHeight-xl); letter-spacing: var(--typo-letterSpacing-xl); }
+.t-subtitle-md { font-size: var(--typo-fontSize-lg); line-height: var(--typo-lineHeight-md); letter-spacing: var(--typo-letterSpacing-lg); }
+.t-subtitle-sm { font-size: var(--typo-fontSize-sm); line-height: var(--typo-lineHeight-sm); letter-spacing: var(--typo-letterSpacing-sm); }
+.t-subtitle-xs { font-size: var(--typo-fontSize-xs); line-height: var(--typo-lineHeight-xs); letter-spacing: var(--typo-letterSpacing-xs); }
+
+.t-body-lg { font-size: var(--typo-fontSize-xl); line-height: var(--typo-lineHeight-xl); letter-spacing: var(--typo-letterSpacing-xl); }
+.t-body-md, .t-body-md-strong { font-size: var(--typo-fontSize-lg); line-height: var(--typo-lineHeight-lg); letter-spacing: var(--typo-letterSpacing-lg); }
+.t-body-sm, .t-body-sm-strong { font-size: var(--typo-fontSize-md); line-height: var(--typo-lineHeight-md); letter-spacing: var(--typo-letterSpacing-md); }
+.t-body-xs { font-size: var(--typo-fontSize-sm); line-height: var(--typo-lineHeight-sm); letter-spacing: var(--typo-letterSpacing-sm); }
+.t-body-2xs { font-size: var(--typo-fontSize-xs); line-height: var(--typo-lineHeight-xs); letter-spacing: var(--typo-letterSpacing-xs); }
+
+.t-price-lg { font-size: var(--typo-fontSize-4xl); line-height: var(--typo-lineHeight-4xl); letter-spacing: var(--typo-letterSpacing-4xl); }
+.t-price-md { font-size: var(--typo-fontSize-xl); line-height: var(--typo-lineHeight-xl); letter-spacing: var(--typo-letterSpacing-xl); }
+.t-price-sm { font-size: var(--typo-fontSize-lg); line-height: var(--typo-lineHeight-md); letter-spacing: var(--typo-letterSpacing-lg); }
+
+.t-overline-lg, .t-overline-md, .t-overline-sm {
+  font-family: var(--typo-fontFamily-accent);
+  font-weight: var(--typo-fontWeight-regular);
+}
+.t-overline-lg { font-size: var(--typo-fontSize-lg); line-height: var(--typo-lineHeight-sm); letter-spacing: var(--typo-letterSpacing-wide-lg); }
+.t-overline-md { font-size: var(--typo-fontSize-sm); line-height: var(--typo-lineHeight-xs); letter-spacing: var(--typo-letterSpacing-wide-sm); }
+.t-overline-sm { font-size: var(--typo-fontSize-xs); line-height: var(--typo-lineHeight-xs); letter-spacing: var(--typo-letterSpacing-wide-xs); }
+
+/* text color helpers (Semantic text tokens) */
+.c-text { color: var(--text); }
+.c-sub { color: var(--text-sub); }
+.c-minimal { color: var(--text-minimal); }
+.c-disabled { color: var(--text-disabled); }
+.c-accent { color: var(--text-accent); }
+.c-on { color: var(--text-on); }
+.c-success { color: var(--text-success); }
+.c-warning { color: var(--text-warning); }
+.c-rating { color: var(--text-rating); }

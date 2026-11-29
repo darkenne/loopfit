@@ -1,0 +1,65 @@
+# LOOPFIT
+
+결제 할인을 주문 전에 미리 보여주는 쇼핑몰 주문 흐름이에요. 사용자 인터페이스 수업 프로젝트의 Figma 시안을 모바일 웹으로 옮겼어요.
+
+> 수업 프로젝트 데모예요. 실제로 결제되지 않고, 카드 정보나 비밀번호를 받지 않아요. 카카오페이 화면은 외부 결제 앱으로 넘어가는 단계를 보여주는 재현 화면이에요.
+
+## 실행
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # dist/ 에 정적 파일 생성
+```
+
+Node 20 이상이 필요해요.
+
+## 화면
+
+| 경로 | 화면 | Figma |
+|---|---|---|
+| `/` | 홈 | H |
+| `/products/:id` | 상품 (옵션 선택·상품 문의 시트, 결제수단별 금액 펼침) | A1, A1-1, A1-2, A1-3 |
+| `/cart` | 장바구니 (금액 조건 안내, 함께 담기) | B1, B2 |
+| `/checkout` | 주문서 (가장 저렴한 조합, 배송지 시트, 다른 결제수단 펼침) | A2, A3, B3, A2-1, A2-3 |
+| `/checkout/address/new` | 새 배송지 추가 | A2-2 |
+| `/pay/kakao` | 카카오페이 결제 (데모) | A3-1 |
+| `/order/complete` | 주문 완료 (할인 확정 / 미적용) | A4, A5 |
+
+- 경로 A: 홈 → 상품 → 바로 구매 → 주문서 → 카카오페이 → 주문 완료
+- 경로 B: 장바구니 → 헤어밴드 담기(토스페이 조건 충족) → 주문서 → 주문 완료
+
+## 구조
+
+```
+src/
+  styles/tokens.css       Figma Variables (Primitive → Semantic → Component)
+  styles/typography.css   Figma Text Styles (.t-heading-lg 등)
+  lib/pricing.ts          할인 계산. 모든 화면의 금액이 여기서 나와요
+  store/useShop.ts        장바구니, 주문서, 배송지 상태 (zustand, localStorage 저장)
+  data/products.ts        상품 목업 데이터
+  components/             디자인 시스템 컴포넌트 (ui, layout, commerce)
+  pages/                  화면
+```
+
+### 토큰
+
+`tokens.css`의 이름은 Figma Variables의 마지막 경로 이름과 같아요. `color/gray/gray-900` → `--gray-900`, `space/space-gutter` → `--space-gutter`, `button/button-tonal-surface` → `--button-tonal-surface`. 컴포넌트 CSS는 Semantic·Component 토큰만 써요.
+
+### 할인 계산
+
+`lib/pricing.ts`의 `quote()`가 쿠폰, 적립금, 결제수단 할인을 한 번에 계산해요.
+
+- 카카오페이: 10만 원 이상이면 5,000원 할인
+- 페이코: 2,000원 할인
+- 토스페이: 12만 원 이상이면 8,000원 할인
+- 네이버페이: 1% 적립 (할인 아님)
+- 금액 조건은 쿠폰·적립금을 뺀 금액으로 판단해요. 그래서 `bestCombo()`는 쿠폰 사용 여부 × 적립금 사용 여부 × 결제수단을 모두 비교해서 가장 싼 조합을 찾아요.
+
+## 배포 (Vercel)
+
+1. Vercel 대시보드 → Add New → Project → 이 저장소를 Import
+2. Framework Preset은 Vite로 자동 인식돼요. 설정을 바꾸지 않고 Deploy
+3. `vercel.json`에 SPA rewrite가 들어 있어서 새로고침해도 화면이 열려요
+
+이후에는 `main`에 푸시할 때마다 자동으로 배포돼요.
