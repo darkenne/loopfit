@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { BottomCTA, Page, TopNav } from '../components/layout'
+import { AnimatedWon, motion, Reveal } from '../components/motion'
 import { Button, Checkbox, SectionGap, SummaryRow, Tag } from '../components/ui'
 import { PRODUCTS } from '../data/products'
 import { cx, josa, won } from '../lib/format'
@@ -22,7 +23,7 @@ export default function Cart() {
     return (
       <Page>
         <TopNav title="장바구니" showCart={false} />
-        <div className={s.empty}>
+        <div className={cx(s.empty, motion.stagger, motion.in)}>
           <p className="t-heading-sm c-text">장바구니가 비어 있어요</p>
           <p className="t-body-md c-sub">마음에 드는 상품을 담아 보세요</p>
           <Button variant="secondary" size="medium" onClick={() => navigate('/')}>
@@ -62,7 +63,7 @@ export default function Cart() {
       </div>
       <div className={s.line} />
 
-      <ul className={s.items}>
+      <Reveal as="ul" stagger className={s.items}>
         {lines.map(({ item, line }) => (
           <li key={item.key} className={s.item}>
             <Checkbox label={`${line.product.name} 선택`} checked={item.selected} onChange={() => toggleItem(item.key)} />
@@ -73,16 +74,20 @@ export default function Cart() {
                 {line.color} · {line.size} · {line.qty}개
               </p>
               <p className="t-price-md c-text">{won(line.product.price * line.qty)}</p>
-              {item.justAdded && <Tag>방금 담음</Tag>}
+              {item.justAdded && (
+                <span className={motion.pop}>
+                  <Tag>방금 담음</Tag>
+                </span>
+              )}
             </div>
           </li>
         ))}
-      </ul>
+      </Reveal>
 
       {subtotal > 0 && (
         <>
           <SectionGap />
-          <section className={s.section}>
+          <Reveal as="section" className={s.section}>
             <div className={s.head}>
               <h2 className="t-heading-sm c-text">결제수단별 예상 금액</h2>
               <p className="t-body-xs c-minimal">장바구니 합계 기준이에요. 결제수단은 주문서에서 골라요</p>
@@ -94,16 +99,16 @@ export default function Cart() {
                   <span className="t-body-md c-sub">{usual.method.name}</span>
                   <Tag>평소 결제수단</Tag>
                 </span>
-                <span className="t-subtitle-md c-text">{won(usual.total)}</span>
+                <AnimatedWon value={usual.total} className="t-subtitle-md c-text" />
               </div>
               {rows.map((q, i) => (
-                <div key={q.method.id} className={s.row}>
+                <div key={q.method.id} className={cx(s.row, motion.enter)}>
                   <span className={s.rowLabel}>
                     <span className={i === 0 ? 't-subtitle-md c-text' : 't-body-md c-sub'}>{q.method.name}</span>
                     {i === 0 && <Tag variant="accentTonal">가장 저렴</Tag>}
                   </span>
                   <span className={s.rowValue}>
-                    <span className={i === 0 ? 't-price-sm c-accent' : 't-subtitle-md c-text'}>{won(q.total)}</span>
+                    <AnimatedWon value={q.total} className={i === 0 ? 't-price-sm c-accent' : 't-subtitle-md c-text'} />
                     <span className="t-body-xs c-sub">{won(q.methodDiscount)} 할인</span>
                   </span>
                 </div>
@@ -111,7 +116,7 @@ export default function Cart() {
             </div>
 
             {next ? (
-              <div className={s.nudge}>
+              <div key={next.method.id} className={cx(s.nudge, motion.enter)}>
                 <h3 className="t-heading-sm c-text">
                   {won(next.gap)} 더 담으면 {next.method.name} {won(next.amount)} 할인
                 </h3>
@@ -145,7 +150,7 @@ export default function Cart() {
               </div>
             ) : (
               met && (
-                <div className={s.nudge}>
+                <div key={`met-${met.method.id}`} className={cx(s.nudge, s.nudgeMet, motion.enter)}>
                   <h3 className="t-heading-sm c-text">
                     {met.method.name} {won(met.amount)} 할인 조건을 채웠어요
                   </h3>
@@ -164,19 +169,19 @@ export default function Cart() {
                 </div>
               )
             )}
-          </section>
+          </Reveal>
 
           <SectionGap />
-          <section className={s.summary}>
-            <SummaryRow label="상품 금액" value={won(subtotal)} />
+          <Reveal as="section" className={s.summary}>
+            <SummaryRow label="상품 금액" value={<AnimatedWon value={subtotal} />} />
             <SummaryRow label="배송비" value="무료" />
             <div className={s.line} />
             <p className={s.totalRow}>
               <span className="t-heading-sm c-text">결제 예정 금액</span>
-              <span className="t-heading-lg c-text">{won(subtotal)}</span>
+              <AnimatedWon value={subtotal} className="t-heading-lg c-text" />
             </p>
             <p className="t-body-xs c-minimal">평소 결제수단({USUAL_CARD_NAME}) 기준이에요. 더 싼 결제수단은 주문서에서 바로 바꿀 수 있어요</p>
-          </section>
+          </Reveal>
         </>
       )}
 
@@ -189,7 +194,13 @@ export default function Cart() {
             navigate('/checkout')
           }}
         >
-          {selected.length === 0 ? '상품을 선택해 주세요' : `${won(subtotal)} 주문하기`}
+          {selected.length === 0 ? (
+            '상품을 선택해 주세요'
+          ) : (
+            <span>
+              <AnimatedWon value={subtotal} /> 주문하기
+            </span>
+          )}
         </Button>
       </BottomCTA>
     </Page>

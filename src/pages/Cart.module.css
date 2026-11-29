@@ -16,8 +16,13 @@
 
 .nudge { display: flex; flex-direction: column; gap: var(--space-125); padding: var(--space-inset-card); border-radius: var(--radius-card); background: var(--surface-highlight-secondary); }
 .progress { height: var(--space-075); border-radius: var(--radius-full); background: var(--border); overflow: hidden; }
-.progress i { display: block; height: 100%; border-radius: 3px; background: var(--threshold-progress-fill-surface); transition: width 0.4s ease; }
+.progress i { display: block; height: 100%; border-radius: 3px; background: var(--threshold-progress-fill-surface); transform-origin: left center; transition: width 600ms var(--motion-ease-out); animation: grow 900ms var(--motion-ease-out) 150ms both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+/* 조건을 채우면 제목이 한 번 강조돼요 */
+.nudgeMet h3 { animation: met 700ms var(--motion-ease-spring) 250ms both; transform-origin: left center; }
+@keyframes met { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: none; } }
 .progressLabel { display: flex; justify-content: space-between; }
+.addon img { transition: transform var(--motion-duration-base) var(--motion-ease-out); }
 .addon { display: flex; align-items: center; gap: var(--space-stack-md); padding: var(--space-150); border-radius: var(--radius-inner); background: var(--surface); }
 .addon img { width: var(--size-600); height: var(--size-600); border-radius: var(--radius-image); object-fit: cover; }
 .addon > span { flex: 1; display: flex; flex-direction: column; gap: var(--space-025); }

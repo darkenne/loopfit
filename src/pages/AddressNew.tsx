@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BottomCTA, Page, TopNav } from '../components/layout'
+import { motion } from '../components/motion'
 import { Button, CheckboxField, TextField } from '../components/ui'
+import { cx } from '../lib/format'
 import { useShop } from '../store/useShop'
 import s from './Checkout.module.css'
 
@@ -24,7 +26,7 @@ export default function AddressNew() {
   return (
     <Page spacer="cta">
       <TopNav title="배송지 추가" showCart={false} />
-      <form className={s.form} onSubmit={(e) => e.preventDefault()}>
+      <form className={cx(s.form, motion.stagger, motion.in)} onSubmit={(e) => e.preventDefault()}>
         <CheckboxField
           label="주문자 정보와 같아요"
           description={`${ORDERER.name}, ${ORDERER.phone}`}

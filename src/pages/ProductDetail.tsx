@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Reveal } from '../components/motion'
 import { Button, InlineNotice, SectionGap, Tag } from '../components/ui'
 import type { Product } from '../data/products'
 import { cx } from '../lib/format'
@@ -59,22 +60,54 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
   const [tab, setTab] = useState('detail')
   const editorial = !!product.hasEditorial
   const hasSizeTable = product.sizes.length > 1
+  const tabs = TABS.filter((t) => t.id !== 'size' || hasSizeTable)
+  const tabIndex = Math.max(0, tabs.findIndex((t) => t.id === tab))
+  const jumping = useRef(0)
   const go = (id: string) => {
     setTab(id)
+    // 눌러서 이동하는 동안에는 스크롤 위치로 탭을 바꾸지 않아요
+    jumping.current = Date.now() + 900
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
+
+  // 스크롤 위치에 맞춰 탭 표시가 따라가요
+  useEffect(() => {
+    const ids = TABS.map((t) => t.id)
+    let raf = 0
+    const sync = () => {
+      raf = 0
+      if (Date.now() < jumping.current) return
+      let current = ids[0]
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 120) current = id
+      }
+      // 맨 아래까지 내리면 마지막 탭이에요
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = ids[ids.length - 1]
+      setTab(current)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(sync)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
 
   return (
     <section>
       <div className={s.tabs} role="tablist">
-        {TABS.filter((t) => t.id !== 'size' || hasSizeTable).map((t) => (
+        {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={cx(s.tab, tab === t.id && s.tabActive, tab === t.id ? 't-subtitle-md' : 't-body-md')} onClick={() => go(t.id)}>
             {t.id === 'reviews' ? `리뷰 ${product.reviews.toLocaleString('ko-KR')}` : t.label}
           </button>
         ))}
+        <i className={s.tabIndicator} style={{ width: `${100 / tabs.length}%`, transform: `translateX(${tabIndex * 100}%)` }} />
       </div>
 
-      <div id="detail" className={s.block}>
+      <Reveal id="detail" className={s.block}>
         <div className={s.header}>
           <p className="t-overline-md c-minimal">{editorial ? 'AIRY SET' : 'LOOPFIT ESSENTIAL'}</p>
           <h2 className="t-heading-xl c-text">{editorial ? '가볍게, 오래 입는\n일상 운동복 세트' : product.name}</h2>
@@ -84,14 +117,18 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
               : '매일 손이 가는 기본템이에요. 가볍고 편안한 착용감에 집중해서 만들었어요.'}
           </p>
         </div>
-      </div>
-      <img className={s.fullImage} style={{ aspectRatio: '390 / 312' }} src={editorial ? '/images/lifestyle.webp' : product.image} alt="" loading="lazy" />
+      </Reveal>
+      <Reveal className={s.fullWrap}>
+        <img className={s.fullImage} style={{ aspectRatio: '390 / 312' }} src={editorial ? '/images/lifestyle.webp' : product.image} alt="" loading="lazy" />
+      </Reveal>
 
       {editorial && (
         <>
           <div className={cx(s.block, s.blockTight)}>
-            <p className="t-overline-md c-minimal">POINT</p>
-            <ol>
+            <Reveal as="p" className="t-overline-md c-minimal">
+              POINT
+            </Reveal>
+            <Reveal as="ol" stagger>
               {POINTS.map(([title, desc], i) => (
                 <li key={title} className={s.point}>
                   <span className="t-overline-lg c-minimal">0{i + 1}</span>
@@ -101,11 +138,13 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
                   </div>
                 </li>
               ))}
-            </ol>
+            </Reveal>
           </div>
-          <img className={s.fullImage} style={{ aspectRatio: '390 / 260' }} src="/images/fabric.webp" alt="" loading="lazy" />
+          <Reveal className={s.fullWrap}>
+            <img className={s.fullImage} style={{ aspectRatio: '390 / 260' }} src="/images/fabric.webp" alt="" loading="lazy" />
+          </Reveal>
 
-          <div className={s.block}>
+          <Reveal className={s.block}>
             <div className={s.header}>
               <p className="t-overline-md c-minimal">FABRIC</p>
               <h2 className="t-heading-md c-text">부드러운 매트 원단</h2>
@@ -128,15 +167,15 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
               </div>
               <p className="t-body-xs c-minimal">찬물 단독 손세탁, 건조기 사용은 피해 주세요</p>
             </div>
-          </div>
+          </Reveal>
 
           <div className={s.block}>
-            <div className={s.header}>
+            <Reveal className={s.header}>
               <p className="t-overline-md c-minimal">COLOR</p>
               <h2 className="t-heading-md c-text">{product.colors.length}가지 컬러</h2>
-            </div>
+            </Reveal>
             <div className={cx(s.body, s.bodyLoose)}>
-              <div className={s.colorPhotos}>
+              <Reveal stagger className={s.colorPhotos}>
                 {product.colors.map((c) => (
                   <figure key={c.name} className={s.colorPhoto}>
                     <img src={c.image} alt={`${c.name} 착용 사진`} loading="lazy" />
@@ -146,7 +185,7 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
                     </figcaption>
                   </figure>
                 ))}
-              </div>
+              </Reveal>
               <InlineNotice icon={false}>모델 168cm · 상의 S, 하의 S 착용 · 평소 사이즈 추천</InlineNotice>
             </div>
           </div>
@@ -154,7 +193,7 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
       )}
 
       {hasSizeTable && (
-        <div id="size" className={s.block}>
+        <Reveal id="size" className={s.block}>
           <div className={s.header}>
             <p className="t-overline-md c-minimal">SIZE</p>
             <h2 className="t-heading-md c-text">사이즈 가이드</h2>
@@ -180,10 +219,10 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
             </div>
             <p className="t-body-xs c-minimal">단위 cm · 모델 168cm, S 착용 · 평소 사이즈를 추천해요</p>
           </div>
-        </div>
+        </Reveal>
       )}
 
-      <div id="reviews" className={s.block}>
+      <Reveal id="reviews" className={s.block}>
         <div className={s.reviewsHead}>
           <h2 className="t-heading-md c-text">리뷰 {product.reviews.toLocaleString('ko-KR')}</h2>
           <span className="t-body-sm-strong c-sub">전체보기</span>
@@ -219,11 +258,11 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
             </article>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       <SectionGap />
 
-      <div id="qna" className={cx(s.block, s.qnaBlock)}>
+      <Reveal id="qna" className={cx(s.block, s.qnaBlock)}>
         <div className={s.reviewsHead}>
           <h2 className="t-heading-md c-text">상품 문의 12</h2>
           <Button variant="secondary" size="small" onClick={onInquiry}>
@@ -255,7 +294,7 @@ export function ProductDetail({ product, onInquiry }: { product: Product; onInqu
         <Button variant="secondary" size="medium" block>
           문의 12개 전체보기
         </Button>
-      </div>
+      </Reveal>
     </section>
   )
 }

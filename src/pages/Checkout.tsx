@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { AddressCard, BenefitNotice, CardItem, OWNED_CARDS, PaymentOption } from '../components/commerce'
 import { Icon } from '../components/Icon'
 import { BottomCTA, BottomSheet, Page, TopNav } from '../components/layout'
+import { AnimatedWon, motion, Reveal } from '../components/motion'
 import { Button, ExpandToggle, SectionGap, Select, SummaryRow, Tag, TextLink } from '../components/ui'
 import { cx, josa, minusWon, won } from '../lib/format'
 import { bestCombo, COUPON, manwonLabel, POINTS_BALANCE, quote, quotesByMethod, sortByTotal, USUAL_CARD_NAME, type BestCombo as Best, type Quote } from '../lib/pricing'
@@ -18,20 +19,22 @@ function BestComboCard({ best, onApply }: { best: Best; onApply: () => void }) {
   const m = q.method
   const keepsThreshold = q.methodDiscount > 0 && !!m.discount?.min && q.couponDiscount + q.pointsUsed > 0
   return (
-    <div className={s.combo}>
+    <div className={cx(s.combo, motion.enter)}>
       <div className={s.head}>
         <h3 className={s.comboTitle}>
           <span className={cx(s.pct, 't-subtitle-xs')}>%</span>
           <span className="t-heading-sm c-text">가장 저렴하게 결제하는 방법</span>
         </h3>
-        <span className={cx(s.saving, 't-subtitle-xs')}>{won(best.saving)} 절약</span>
+        <span className={cx(s.saving, 't-subtitle-xs')}>
+          <AnimatedWon value={best.saving} /> 절약
+        </span>
       </div>
       {q.couponDiscount > 0 && <SummaryRow label="쿠폰" value={minusWon(q.couponDiscount)} />}
       {q.pointsUsed > 0 && <SummaryRow label="적립금" value={minusWon(q.pointsUsed)} />}
       {q.methodDiscount > 0 && <SummaryRow label={`${m.name}${m.note ? ` (${USUAL_CARD_NAME})` : ''}`} value={`${minusWon(q.methodDiscount)} 예정`} />}
       <div className={s.comboTotal}>
         <div className={s.comboLine} />
-        <SummaryRow variant="total" label="예상 결제 금액" value={won(q.total)} />
+        <SummaryRow variant="total" label="예상 결제 금액" value={<AnimatedWon value={q.total} />} />
       </div>
       <p className={cx(s.condition, 't-body-xs')}>
         <Icon name="check" size={14} strokeWidth={2.4} />
@@ -98,7 +101,7 @@ export default function Checkout() {
     <Page spacer="cta">
       <TopNav title="주문서" showCart={false} />
 
-      <section className={s.section}>
+      <Reveal as="section" stagger className={s.section}>
         <h2 className="t-heading-sm c-text">주문 상품 {count}개</h2>
         {lines.map((l) => (
           <div key={`${l.product.id}${l.color}${l.size}`} className={s.item}>
@@ -112,11 +115,11 @@ export default function Checkout() {
             </div>
           </div>
         ))}
-      </section>
+      </Reveal>
 
       <SectionGap />
 
-      <section className={cx(s.section, s.sectionLoose)}>
+      <Reveal as="section" className={cx(s.section, s.sectionLoose)} delay={80}>
         <div className={s.head}>
           <h2 className="t-heading-sm c-text">배송지</h2>
           <TextLink
@@ -133,11 +136,11 @@ export default function Checkout() {
           <p className="t-subtitle-sm c-sub">배송 요청사항</p>
           <Select label="배송 요청사항" value={deliveryRequest} options={REQUESTS} onChange={a.setDeliveryRequest} />
         </div>
-      </section>
+      </Reveal>
 
       <SectionGap />
 
-      <section className={s.section}>
+      <Reveal as="section" className={s.section} delay={160}>
         <div className={s.head}>
           <h2 className="t-heading-sm c-text">할인 · 적립</h2>
           <span className="t-subtitle-sm c-sub">
@@ -184,11 +187,11 @@ export default function Checkout() {
             </Button>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       <SectionGap />
 
-      <section className={cx(s.section, s.sectionPay)}>
+      <Reveal as="section" className={cx(s.section, s.sectionPay)}>
         <div className={s.top}>
           <div className={s.head}>
             <h2 className="t-heading-sm c-text">결제수단</h2>
@@ -196,6 +199,7 @@ export default function Checkout() {
           </div>
           {suggest ? (
             <BenefitNotice
+              key={`suggest-${suggest.method.id}`}
               variant="suggestion"
               title={`${josa(suggest.method.name, '으로/로')} 바꾸면 ${won(q.total - suggest.total)} 더 싸요`}
               description={
@@ -210,7 +214,7 @@ export default function Checkout() {
               }
             />
           ) : (
-            q.methodDiscount > 0 && <BenefitNotice variant="applied" title={`${josa(q.method.name, '으로/로')} 결제해요. ${won(q.methodDiscount)} 할인 예정이에요`} />
+            q.methodDiscount > 0 && <BenefitNotice key={`applied-${q.method.id}`} variant="applied" title={`${josa(q.method.name, '으로/로')} 결제해요. ${won(q.methodDiscount)} 할인 예정이에요`} />
           )}
         </div>
 
@@ -228,7 +232,7 @@ export default function Checkout() {
               }
             />
             {q.method.id === usual.method.id && (
-              <div className={s.picker}>
+              <div className={cx(s.picker, motion.enter)}>
                 <p className="t-subtitle-sm c-sub">결제할 카드</p>
                 <div className={cx(s.cards, 'no-scrollbar')} role="radiogroup" aria-label="결제할 카드">
                   {OWNED_CARDS.map((c) => (
@@ -263,7 +267,7 @@ export default function Checkout() {
         </div>
 
         {showGeneral && (
-          <div className={s.group} role="radiogroup" aria-label="일반결제">
+          <div className={cx(s.group, motion.enter)} role="radiogroup" aria-label="일반결제">
             <p className="t-subtitle-sm c-sub">일반결제</p>
             <div className={s.list}>
               {general.map((x) => (
@@ -274,28 +278,30 @@ export default function Checkout() {
         )}
 
         <ExpandToggle expanded={showGeneral} label={showGeneral ? '결제수단 접기' : '다른 결제수단 보기'} onClick={() => setExpanded(!showGeneral)} />
-      </section>
+      </Reveal>
 
       <SectionGap />
 
-      <section className={s.section}>
+      <Reveal as="section" className={s.section}>
         <h2 className="t-heading-sm c-text">결제 금액</h2>
         <SummaryRow label="상품 금액" value={won(subtotal)} />
-        <SummaryRow label="쿠폰 할인" value={minusWon(q.couponDiscount)} />
-        <SummaryRow label="적립금 사용" value={minusWon(q.pointsUsed)} />
-        <SummaryRow label={q.methodDiscount > 0 ? `결제수단 할인 예정 (${q.method.name})` : '결제수단 할인'} value={minusWon(q.methodDiscount)} />
+        <SummaryRow label="쿠폰 할인" value={<AnimatedWon minus value={q.couponDiscount} />} />
+        <SummaryRow label="적립금 사용" value={<AnimatedWon minus value={q.pointsUsed} />} />
+        <SummaryRow label={q.methodDiscount > 0 ? `결제수단 할인 예정 (${q.method.name})` : '결제수단 할인'} value={<AnimatedWon minus value={q.methodDiscount} />} />
         <SummaryRow label="배송비" value="무료" />
-        <SummaryRow variant="total" label={q.methodDiscount > 0 ? '예상 결제 금액' : '최종 결제 금액'} value={won(q.total)} />
+        <SummaryRow variant="total" label={q.methodDiscount > 0 ? '예상 결제 금액' : '최종 결제 금액'} value={<AnimatedWon value={q.total} />} />
         <p className={cx(s.note, 't-body-xs')}>
           {q.methodDiscount > 0
             ? `할인은 ${q.method.name}에서 최종 확인돼요. 조건에 맞지 않으면 ${won(q.base)}으로 결제돼요`
             : `${q.method.group === 'easy' ? q.method.name : '카드'} 결제창에서도 ${won(q.total)}으로 보여요`}
         </p>
-      </section>
+      </Reveal>
 
       <BottomCTA>
         <Button block onClick={pay}>
-          {won(q.total)} 결제하기
+          <span>
+            <AnimatedWon value={q.total} /> 결제하기
+          </span>
         </Button>
       </BottomCTA>
 

@@ -1,0 +1,32 @@
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* 화면에 들어올 때 한 번 나타나요 */
+.reveal { opacity: 0; }
+.reveal.in { animation: fadeUp var(--motion-duration-slow) var(--motion-ease-out) both; animation-delay: var(--reveal-delay, 0ms); }
+
+/* 자식이 차례로 나타나요 */
+.stagger > * { opacity: 0; }
+.stagger.in > * { animation: fadeUp var(--motion-duration-slow) var(--motion-ease-out) both; animation-delay: calc(var(--reveal-delay, 0ms) + var(--n, 0) * var(--motion-stagger)); }
+.stagger > *:nth-child(2) { --n: 1; }
+.stagger > *:nth-child(3) { --n: 2; }
+.stagger > *:nth-child(4) { --n: 3; }
+.stagger > *:nth-child(5) { --n: 4; }
+.stagger > *:nth-child(6) { --n: 5; }
+.stagger > *:nth-child(7) { --n: 6; }
+.stagger > *:nth-child(n + 8) { --n: 7; }
+
+/* 새로 생긴 요소 (펼침, 적용 안내 등) */
+.enter { animation: fadeDown var(--motion-duration-slow) var(--motion-ease-out) both; }
+.enterUp { animation: fadeUp var(--motion-duration-slow) var(--motion-ease-out) both; }
+.fade { animation: fadeIn var(--motion-duration-slow) ease-out both; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* 순서대로 나타나는 새 요소 (--i로 순서를 줘요) */
+.enterSeq { animation: fadeDown var(--motion-duration-slow) var(--motion-ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+
+/* 강조하며 나타나요 (뱃지, 태그) */
+@keyframes pop { 0% { opacity: 0; transform: scale(0.6); } 100% { opacity: 1; transform: none; } }
+.pop { animation: pop var(--motion-duration-slow) var(--motion-ease-spring) both; }

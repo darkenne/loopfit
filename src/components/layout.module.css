@@ -26,8 +26,9 @@
 }
 .navSide { display: flex; align-items: center; width: var(--size-700); }
 .navRight { display: flex; align-items: center; gap: var(--space-200); justify-content: flex-end; }
-.navBtn { display: inline-flex; color: var(--icon); }
-.cart { position: relative; display: inline-flex; color: var(--icon); }
+.navBtn { display: inline-flex; color: var(--icon); transition: transform var(--motion-duration-fast) var(--motion-ease-out); }
+.cart { position: relative; display: inline-flex; color: var(--icon); transition: transform var(--motion-duration-fast) var(--motion-ease-out); }
+.navBtn:active, .cart:active { transform: scale(0.88); }
 .cart > span { position: absolute; left: 13px; top: -5px; }
 .logo { color: var(--text-brand); }
 
@@ -46,7 +47,8 @@
   border-top: 1px solid var(--tab-bar-border);
 }
 .tab { display: flex; flex-direction: column; align-items: center; gap: var(--space-stack-xs); width: var(--size-700); color: var(--tab-bar-text-inactive); }
-.tab svg { color: var(--icon); }
+.tab svg { color: var(--icon); transition: transform var(--motion-duration-base) var(--motion-ease-spring); }
+.tab:active svg { transform: scale(0.82); }
 .tabActive { color: var(--tab-bar-text-active); }
 
 /* ── BottomCTA ── */
@@ -62,7 +64,10 @@
   padding: var(--space-150) var(--space-gutter) calc(var(--space-150) + env(safe-area-inset-bottom));
   background: var(--bottom-cta-surface);
   box-shadow: var(--elevation-top);
+  animation: ctaIn var(--motion-duration-slow) var(--motion-ease-out) backwards;
 }
+/* 화면이 열리면 아래에서 올라와요. 끝난 뒤에는 원래 transform(가운데 정렬)으로 돌아가요 */
+@keyframes ctaIn { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
 .wish {
   width: var(--size-650);
   height: var(--size-650);
@@ -74,9 +79,14 @@
   background: var(--button-secondary-surface);
   box-shadow: inset 0 0 0 1px var(--button-secondary-border);
   color: var(--icon);
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), color var(--motion-duration-base) ease;
 }
+.wish:active { transform: scale(0.92); }
 .wishOn { color: var(--icon-critical); }
 .wishOn svg path { fill: currentColor; }
+/* 찜하면 하트가 통 튀어요 */
+.wishOn svg { animation: heartPop 480ms var(--motion-ease-spring) both; }
+@keyframes heartPop { 0% { transform: scale(0.5); } 55% { transform: scale(1.3); } 100% { transform: none; } }
 
 /* ── BottomSheet ── */
 .sheetRoot {
@@ -91,7 +101,7 @@
   flex-direction: column;
   justify-content: flex-end;
 }
-.overlay { position: absolute; inset: 0; background: var(--sheet-overlay-surface); animation: fade 0.25s ease-out; }
+.overlay { position: absolute; inset: 0; background: var(--sheet-overlay-surface); animation: fade var(--motion-duration-base) ease-out both; }
 .sheet {
   position: relative;
   display: flex;
@@ -101,8 +111,12 @@
   padding: var(--space-150) var(--space-gutter) calc(var(--space-250) + env(safe-area-inset-bottom));
   background: var(--sheet-surface);
   border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-  animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: slideUp 360ms var(--motion-ease-out) both;
 }
+/* 닫힐 때: 시트는 내려가고 배경은 옅어져요. 닫히는 동안에는 아래 화면을 바로 누를 수 있어요 */
+.sheetClosing { pointer-events: none; }
+.sheetClosing .overlay { animation: fadeOut var(--motion-duration-base) ease-in both; }
+.sheetClosing .sheet { animation: slideDown 240ms var(--motion-ease-in-out) both; }
 .sheetHeader { display: flex; flex-direction: column; align-items: center; gap: var(--space-stack-lg); flex-shrink: 0; }
 .handle { width: var(--size-500); height: var(--space-050); border-radius: var(--radius-2xs); background: var(--border); }
 .sheetTitle { align-self: stretch; color: var(--text); }
@@ -110,8 +124,10 @@
 .sheetActions { display: flex; flex-direction: column; gap: var(--space-stack-sm); flex-shrink: 0; }
 .sheetActionsInline { flex-direction: row; }
 
-@keyframes fade { from { opacity: 0; } }
-@keyframes slideUp { from { transform: translateY(100%); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes slideDown { from { transform: none; } to { transform: translateY(100%); } }
 
 /* ── Toast ── */
 .toast {
@@ -126,7 +142,9 @@
   background: var(--surface-inverse);
   color: var(--text-on);
   box-shadow: var(--elevation-md);
-  animation: toastIn 0.25s ease-out;
+  /* 통 올라왔다가, 사라지기 직전에 옅어져요 (2.2초 뒤에 화면에서 빠져요) */
+  animation: toastIn var(--motion-duration-slow) var(--motion-ease-spring) both, toastOut var(--motion-duration-base) ease-in 1.95s forwards;
   text-align: center;
 }
-@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 16px) scale(0.94); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes toastOut { to { opacity: 0; transform: translate(-50%, 8px); } }

@@ -5,6 +5,7 @@ import { cx, won } from '../lib/format'
 import { cheapest, conditionText, type LogoBrand, type Quote } from '../lib/pricing'
 import type { Address } from '../store/useShop'
 import { Icon } from './Icon'
+import { AnimatedWon } from './motion'
 import { PaymentLogo } from './PaymentLogo'
 import { Price, RadioMark, Tag } from './ui'
 import s from './commerce.module.css'
@@ -24,7 +25,7 @@ export function PaymentOption({ q, selected, tag, onSelect }: { q: Quote; select
         <span className="t-body-xs c-sub">{conditionText(q)}</span>
         {q.method.note && highlight && <span className="t-body-xs c-sub">{q.method.note}</span>}
       </span>
-      <span className={cx(s.paymentAmount, highlight && s.paymentAmountAccent, 't-price-md')}>{won(q.total)}</span>
+      <AnimatedWon value={q.total} className={cx(s.paymentAmount, highlight && s.paymentAmountAccent, 't-price-md')} />
     </button>
   )
 }

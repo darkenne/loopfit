@@ -1,25 +1,7 @@
-.hero {
-  position: relative;
-  height: 380px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: var(--space-stack-lg);
-  padding: 0 var(--space-300) var(--space-400);
-  background-size: cover;
-  background-position: center;
-  color: var(--text-on);
-}
-.heroCopy { display: flex; flex-direction: column; gap: var(--space-stack-md); }
-.heroHeadline { display: flex; flex-direction: column; gap: var(--space-stack-sm); }
-.heroHeadline h2 { white-space: pre-line; }
-.heroSub { color: var(--text-on-image-sub); }
-.heroIndicator { position: absolute; right: 22px; bottom: 30px; }
-
 .categories { display: flex; justify-content: space-between; padding: var(--space-300) var(--space-gutter) var(--space-100); }
 .category { display: flex; flex-direction: column; align-items: center; gap: var(--space-075); width: var(--size-650); color: var(--text); }
-.category img { width: var(--size-650); height: var(--size-650); border-radius: var(--radius-full); object-fit: cover; background: var(--surface-placeholder); }
+.category img { width: var(--size-650); height: var(--size-650); border-radius: var(--radius-full); object-fit: cover; background: var(--surface-placeholder); transition: transform var(--motion-duration-base) var(--motion-ease-out); }
+.category:active img { transform: scale(0.92); }
 
 .cartWrap { padding: var(--space-250) var(--space-gutter) 0; }
 .cartPreview {
@@ -29,7 +11,11 @@
   padding: var(--space-175) var(--space-200);
   border-radius: var(--radius-card);
   background: var(--surface-sub);
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), background-color var(--motion-duration-base) ease;
 }
+.cartPreview:active { transform: scale(0.985); background: var(--surface-container); }
+.cartPreview .chevron { transition: transform var(--motion-duration-base) var(--motion-ease-out); }
+.cartPreview:active .chevron { transform: translateX(3px); }
 .thumbs { display: flex; }
 .thumbs img {
   width: var(--size-500);
@@ -59,16 +45,20 @@
 
 .bannerWrap { padding: 0 var(--space-gutter); }
 .banner {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
   border-radius: var(--banner-radius);
-  background-size: cover;
-  background-position: center;
+  background: var(--surface-inverse);
   color: var(--text-on);
   overflow: hidden;
 }
+/* 배너 사진은 화면에 들어올 때 천천히 줄어들면서 자리를 잡아요 */
+.bannerImage { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; transform: scale(1.12); transition: transform 1.6s var(--motion-ease-out); }
+[data-revealed] .bannerImage { transform: none; }
 .runBanner { height: 160px; gap: var(--space-stack-xs); padding: 0 var(--space-200) var(--space-200); }
 .runBanner button, .storyCard button { margin-top: var(--space-stack-xs); }
 .story { padding: var(--space-400) var(--space-gutter); }

@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { BottomCTA, Page, TopNav, WishButton } from '../components/layout'
+import { motion, Reveal } from '../components/motion'
 import { PaymentLogo } from '../components/PaymentLogo'
 import { Button, InlineNotice, PageIndicator, SectionGap, Tag } from '../components/ui'
 import { discountRate, getProduct, type Product as ProductT } from '../data/products'
@@ -21,9 +22,12 @@ function describe(q: Quote): string {
   return `${won(q.methodDiscount)} 즉시할인${m.note ? ` · ${USUAL_CARD_NAME}로 결제` : ''}`
 }
 
-function MethodRow({ q, tag }: { q: Quote; tag?: 'usual' | 'cheapest' }) {
+/** seq를 주면 펼칠 때 그 순서대로 나타나요 */
+const seqProps = (seq?: number) => (seq === undefined ? {} : { className: cx(s.method, motion.enterSeq), style: { '--i': seq } as CSSProperties })
+
+function MethodRow({ q, tag, seq }: { q: Quote; tag?: 'usual' | 'cheapest'; seq?: number }) {
   return (
-    <li className={s.method}>
+    <li className={s.method} {...seqProps(seq)}>
       <PaymentLogo brand={q.method.logo ?? 'card'} />
       <div className={s.methodV}>
         <p className={s.methodN}>
@@ -63,10 +67,10 @@ function PriceByMethod({ product }: { product: ProductT }) {
         ))}
         {expanded && (
           <>
-            {rest.map((q) => (
-              <MethodRow key={q.method.id} q={q} />
+            {rest.map((q, i) => (
+              <MethodRow key={q.method.id} q={q} seq={i} />
             ))}
-            <li className={s.method}>
+            <li className={s.method} {...seqProps(rest.length)}>
               <PaymentLogo brand="card" />
               <div className={s.methodV}>
                 <p className="t-subtitle-md c-text">일반결제</p>
@@ -81,7 +85,7 @@ function PriceByMethod({ product }: { product: ProductT }) {
       <div className={s.divider} />
       <button type="button" className={cx(s.more, 't-body-sm-strong')} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
         {expanded ? '접기' : '다른 결제수단 금액 보기'}
-        <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={16} />
+        <Icon name="chevron-down" size={16} className={cx(s.flip, expanded && s.flipped)} />
       </button>
     </section>
   )
@@ -112,7 +116,7 @@ export default function Product() {
         </span>
       </div>
 
-      <section className={s.info}>
+      <Reveal as="section" stagger className={s.info}>
         <div className={s.title}>
           <p className={cx(s.brand, 't-subtitle-sm')}>
             LOOPFIT 공식 스토어
@@ -155,11 +159,11 @@ export default function Product() {
           )}
           <PriceByMethod product={product} />
         </div>
-      </section>
+      </Reveal>
 
       <SectionGap />
 
-      <dl className={s.shipping}>
+      <Reveal as="dl" stagger className={s.shipping}>
         <div className={s.shipRow}>
           <dt className="t-body-sm">배송</dt>
           <dd>
@@ -181,7 +185,7 @@ export default function Product() {
             <span className="t-body-xs c-minimal">사이즈가 맞지 않아도 부담 없이</span>
           </dd>
         </div>
-      </dl>
+      </Reveal>
 
       <SectionGap />
 

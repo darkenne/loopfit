@@ -1,8 +1,9 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { cx } from '../lib/format'
 import { cartCount, useShop } from '../store/useShop'
 import { Icon, type IconName } from './Icon'
+import { useExit } from './motion'
 import { Badge } from './ui'
 import s from './layout.module.css'
 
@@ -21,14 +22,22 @@ export function Page({ children, spacer }: { children: ReactNode; spacer?: 'cta'
   )
 }
 
+/** 화면을 옮겨도 마지막으로 보여준 개수를 기억해서, 개수가 실제로 바뀔 때만 뱃지가 튀어요 */
+let shownCount: number | null = null
+
 function CartLink() {
   const count = useShop(cartCount)
+  const [bump, setBump] = useState(false)
+  useEffect(() => {
+    if (shownCount !== null && shownCount !== count) setBump(true)
+    shownCount = count
+  }, [count])
   return (
     <Link to="/cart" className={s.cart} aria-label={`장바구니 ${count}개`}>
       <Icon name="cart" />
       {count > 0 && (
-        <span>
-          <Badge count={count} />
+        <span key={count}>
+          <Badge count={count} bump={bump} />
         </span>
       )}
     </Link>
@@ -120,9 +129,10 @@ export function BottomSheet({ open, title, onClose, children, actions, actionsLa
     }
   }, [open, onClose])
 
-  if (!open) return null
+  const { mounted, closing } = useExit(open, 260)
+  if (!mounted) return null
   return (
-    <div className={s.sheetRoot}>
+    <div className={cx(s.sheetRoot, closing && s.sheetClosing)}>
       <div className={s.overlay} onClick={onClose} aria-hidden="true" />
       <section className={s.sheet} role="dialog" aria-modal="true" aria-label={title}>
         <header className={s.sheetHeader}>

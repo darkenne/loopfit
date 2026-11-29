@@ -1,5 +1,7 @@
 .gallery { position: relative; aspect-ratio: 390 / 488; background: var(--surface-placeholder); }
-.gallery img { width: 100%; height: 100%; object-fit: cover; }
+.gallery { overflow: hidden; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; animation: galleryIn 900ms var(--motion-ease-out) both; }
+@keyframes galleryIn { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
 .galleryIndicator { position: absolute; right: var(--space-gutter); bottom: var(--space-250); }
 
 .info { display: flex; flex-direction: column; gap: var(--space-250); padding: var(--space-300) var(--space-gutter) var(--space-350); }
@@ -24,7 +26,11 @@
   border-radius: var(--radius-card);
   background: var(--surface-highlight-secondary);
   text-align: left;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), background-color var(--motion-duration-base) ease;
 }
+.maxBenefit:active { transform: scale(0.985); background: var(--surface-container); }
+.maxBenefit .r svg { transition: transform var(--motion-duration-base) var(--motion-ease-out); }
+.maxBenefit:active .r svg { transform: translateX(3px); }
 .maxBenefit .l { display: flex; flex-direction: column; gap: var(--space-025); min-width: 0; }
 .maxBenefit .r { display: inline-flex; align-items: center; gap: var(--space-stack-xs); color: var(--text-accent); white-space: nowrap; }
 
@@ -44,6 +50,9 @@
 .divider { height: 1px; background: var(--border-sub); }
 .more { display: flex; align-items: center; justify-content: space-between; width: 100%; color: var(--text-sub); }
 .more svg { color: var(--icon-sub); }
+.more:active { opacity: 0.6; }
+.flip { transition: transform var(--motion-duration-slow) var(--motion-ease-out); }
+.flipped { transform: rotate(180deg); }
 
 .shipping { display: flex; flex-direction: column; gap: var(--space-stack-md); padding: var(--space-250) var(--space-gutter); }
 .shipRow { display: flex; gap: var(--space-200); }
@@ -60,8 +69,11 @@
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
-.tab { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--tabs-text-inactive); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabActive { color: var(--tabs-text-active); border-bottom-color: var(--tabs-indicator); }
+.tab { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--tabs-text-inactive); transition: color var(--motion-duration-base) ease; }
+.tab:active { opacity: 0.6; }
+.tabActive { color: var(--tabs-text-active); }
+/* 선택한 탭 아래의 선이 옆으로 미끄러져요 */
+.tabIndicator { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--tabs-indicator); transition: transform var(--motion-duration-slow) var(--motion-ease-out); }
 
 .block { display: flex; flex-direction: column; gap: var(--space-stack-xl); padding: var(--space-section) var(--space-gutter); scroll-margin-top: 104px; }
 .blockTight { gap: var(--space-stack-sm); }
@@ -70,6 +82,10 @@
 .body { display: flex; flex-direction: column; gap: var(--space-stack-md); }
 .bodyLoose { gap: var(--space-stack-xl); }
 .fullImage { width: 100%; object-fit: cover; background: var(--surface-placeholder); }
+/* 큰 사진은 화면에 들어올 때 천천히 줄어들면서 자리를 잡아요 */
+.fullWrap { overflow: hidden; }
+.fullWrap .fullImage { transform: scale(1.1); transition: transform 1.6s var(--motion-ease-out); }
+.fullWrap[data-revealed] .fullImage { transform: none; }
 
 .point { display: flex; gap: var(--space-200); padding: var(--space-200) 0; border-bottom: 1px solid var(--border); }
 .point:last-child { border-bottom: 0; }
@@ -101,7 +117,12 @@
 .bar { display: flex; flex-direction: column; gap: var(--space-stack-xs); }
 .barT { display: flex; justify-content: space-between; }
 .track { height: var(--space-050); border-radius: var(--radius-full); background: var(--border); overflow: hidden; }
-.track i { display: block; height: 100%; background: var(--surface-inverse); }
+.track i { display: block; height: 100%; background: var(--surface-inverse); transform-origin: left center; }
+/* 리뷰 막대는 화면에 들어올 때 차오르고, 순서대로 조금씩 늦게 시작해요 */
+[data-revealed] .track i { animation: grow 900ms var(--motion-ease-out) 200ms both; }
+[data-revealed] .bar:nth-child(2) .track i { animation-delay: 300ms; }
+[data-revealed] .bar:nth-child(3) .track i { animation-delay: 400ms; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
 .review { display: flex; gap: var(--space-stack-md); padding-bottom: var(--space-300); border-bottom: 1px solid var(--border); }
 .review:last-child { padding-bottom: 0; border-bottom: 0; }
 .review div { flex: 1; display: flex; flex-direction: column; gap: var(--space-075); }

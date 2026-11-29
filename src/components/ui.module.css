@@ -7,9 +7,23 @@
   border-radius: var(--button-radius);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: opacity 0.15s ease;
+  transition:
+    transform var(--motion-duration-fast) var(--motion-ease-out),
+    background-color var(--motion-duration-base) ease,
+    color var(--motion-duration-base) ease,
+    box-shadow var(--motion-duration-base) ease,
+    opacity var(--motion-duration-fast) ease;
 }
-.button:active:not(:disabled) { opacity: 0.8; }
+/* 누르면 살짝 눌려요 */
+.button:active:not(:disabled) { transform: scale(var(--motion-press-scale)); opacity: 0.9; }
+.button.block:active:not(:disabled) { transform: scale(0.985); }
+.button.small:active:not(:disabled) { transform: scale(0.95); }
+/* 화살표가 있는 버튼은 화살표가 살짝 나아가요 */
+.button svg, .textLink svg { transition: transform var(--motion-duration-base) var(--motion-ease-out); }
+.button:active:not(:disabled) svg, .textLink:active svg { transform: translateX(3px); }
+@media (hover: hover) {
+  .button:hover:not(:disabled) svg, .textLink:hover svg { transform: translateX(3px); }
+}
 .button.rounded { border-radius: var(--button-radius-rounded); }
 .button.block { width: 100%; }
 .button.grow { flex: 1 1 0; min-width: 0; }
@@ -57,7 +71,9 @@
   background: var(--chip-surface);
   color: var(--chip-text);
   box-shadow: inset 0 0 0 1px var(--chip-border);
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), background-color var(--motion-duration-base) ease, color var(--motion-duration-base) ease, box-shadow var(--motion-duration-base) ease;
 }
+.chip:active { transform: scale(0.95); }
 .chipSelected { background: var(--chip-surface-selected); color: var(--chip-text-selected); box-shadow: none; }
 
 /* ── Checkbox / Radio ── */
@@ -72,8 +88,13 @@
   justify-content: center;
   color: var(--checkbox-mark);
   flex-shrink: 0;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), background-color var(--motion-duration-base) ease, box-shadow var(--motion-duration-base) ease;
 }
-.checkboxChecked { background: var(--checkbox-surface-checked); box-shadow: none; }
+.checkboxChecked { background: var(--checkbox-surface-checked); box-shadow: inset 0 0 0 1.5px var(--checkbox-surface-checked); }
+/* 체크 표시는 선을 긋듯이 그려져요 */
+.checkbox svg path { stroke-dasharray: 22 30; stroke-dashoffset: 25; transition: stroke-dashoffset var(--motion-duration-base) var(--motion-ease-in-out); }
+.checkboxChecked svg path { stroke-dashoffset: 0; transition-delay: 60ms; }
+button:active > .checkbox { transform: scale(0.88); }
 
 .radio {
   width: var(--size-250);
@@ -82,6 +103,7 @@
   background: var(--surface);
   box-shadow: inset 0 0 0 1.5px var(--border-field);
   flex-shrink: 0;
+  transition: box-shadow var(--motion-duration-base) var(--motion-ease-out);
 }
 .radioSelected { box-shadow: inset 0 0 0 6px var(--border-selected); }
 
@@ -93,7 +115,9 @@
   border-radius: var(--radius-card);
   background: var(--surface-sub);
   text-align: left;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out);
 }
+.checkboxField:active { transform: scale(0.99); }
 .checkboxField .v { display: flex; flex-direction: column; gap: var(--space-025); min-width: 0; }
 
 /* ── Field (Select / TextField / Textarea) ── */
@@ -109,6 +133,7 @@
   border-radius: var(--input-radius);
   background: var(--input-surface);
   box-shadow: inset 0 0 0 1px var(--input-border);
+  transition: box-shadow var(--motion-duration-base) ease;
 }
 .field:focus-within { box-shadow: inset 0 0 0 1.5px var(--input-border-focus); }
 .fieldContent { display: flex; align-items: center; gap: var(--space-stack-sm); min-width: 0; flex: 1; }
@@ -136,6 +161,7 @@
   border-radius: var(--input-radius);
   background: var(--input-surface);
   box-shadow: inset 0 0 0 1px var(--input-border);
+  transition: box-shadow var(--motion-duration-base) ease;
 }
 .textarea:focus-within { box-shadow: inset 0 0 0 1.5px var(--input-border-focus); }
 .textarea textarea { flex: 1; border: 0; outline: 0; resize: none; background: transparent; padding: 0; }
@@ -152,7 +178,10 @@
   box-shadow: inset 0 0 0 1px var(--border-field);
   flex-shrink: 0;
 }
-.stepper button { width: var(--size-450); height: var(--size-450); display: flex; align-items: center; justify-content: center; color: var(--icon); }
+.stepper button { width: var(--size-450); height: var(--size-450); display: flex; align-items: center; justify-content: center; color: var(--icon); transition: transform var(--motion-duration-fast) var(--motion-ease-out); }
+.stepper button:active:not(:disabled) { transform: scale(0.8); }
+.stepValue { display: inline-block; animation: stepTick var(--motion-duration-base) var(--motion-ease-out) both; }
+@keyframes stepTick { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .stepper button:disabled { color: var(--text-disabled); cursor: default; }
 .stepper output { width: var(--size-500); text-align: center; }
 
@@ -164,8 +193,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), box-shadow var(--motion-duration-base) ease;
 }
-.swatch i { width: 30px; height: 30px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.swatch:active { transform: scale(0.9); }
+.swatch i { width: 30px; height: 30px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); transition: width var(--motion-duration-base) var(--motion-ease-spring), height var(--motion-duration-base) var(--motion-ease-spring); }
 .swatchSelected { box-shadow: inset 0 0 0 2px var(--border-selected); }
 .swatchSelected i { width: 26px; height: 26px; }
 
@@ -178,7 +209,9 @@
   color: var(--text);
   box-shadow: inset 0 0 0 1px var(--border);
   text-align: center;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), background-color var(--motion-duration-base) ease, color var(--motion-duration-base) ease, box-shadow var(--motion-duration-base) ease;
 }
+.sizeOption:active:not(:disabled) { transform: scale(0.95); }
 .sizeSelected { background: var(--chip-surface-selected); color: var(--chip-text-selected); box-shadow: none; }
 .sizeOption:disabled { color: var(--text-disabled); cursor: default; }
 
@@ -216,6 +249,9 @@
   align-items: center;
   justify-content: center;
 }
+/* 개수가 바뀌면 통 튀어요 */
+.badgeBump { animation: badgeBump 520ms var(--motion-ease-spring) both; }
+@keyframes badgeBump { 0% { transform: scale(0.4); } 55% { transform: scale(1.35); } 100% { transform: none; } }
 .pageIndicator {
   display: inline-flex;
   padding: var(--space-050) var(--space-125);
@@ -238,7 +274,12 @@
   border-radius: var(--button-radius);
   background: var(--button-tonal-surface);
   color: var(--button-tonal-text);
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), opacity var(--motion-duration-fast) ease;
 }
+.expandToggle:active { transform: scale(0.985); opacity: 0.9; }
+/* 펼치면 화살표가 뒤집혀요 */
+.flip { transition: transform var(--motion-duration-slow) var(--motion-ease-out); }
+.flipped { transform: rotate(180deg); }
 
 /* ── SummaryRow / Price ── */
 .summaryRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-stack-sm); }

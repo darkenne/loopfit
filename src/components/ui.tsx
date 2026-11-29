@@ -46,7 +46,11 @@ export function Chip({ selected, children, onClick }: { selected?: boolean; chil
 
 /* ── Checkbox / Radio (표시용 마크. 감싸는 요소가 버튼 역할을 해요) ── */
 export function CheckboxMark({ checked }: { checked: boolean }) {
-  return <span className={cx(s.checkbox, checked && s.checkboxChecked)}>{checked && <Icon name="check" size={14} strokeWidth={2.6} />}</span>
+  return (
+    <span className={cx(s.checkbox, checked && s.checkboxChecked)}>
+      <Icon name="check" size={14} strokeWidth={2.6} />
+    </span>
+  )
 }
 
 export function Checkbox({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
@@ -118,7 +122,9 @@ export function QuantityStepper({ value, onChange, min = 1, max = 9 }: { value: 
         −
       </button>
       <output className="t-subtitle-md" aria-label="수량">
-        {value}
+        <span key={value} className={s.stepValue}>
+          {value}
+        </span>
       </output>
       <button type="button" className="t-subtitle-lg" aria-label="수량 늘리기" disabled={value >= max} onClick={() => onChange(value + 1)}>
         +
@@ -181,7 +187,7 @@ export function TextLink({ children, tone = 'default', onClick }: { children: Re
 }
 
 /* ── Badge / PageIndicator ── */
-export const Badge = ({ count }: { count: number }) => <span className={cx(s.badge, 't-body-2xs')}>{count > 99 ? '99+' : count}</span>
+export const Badge = ({ count, bump }: { count: number; bump?: boolean }) => <span className={cx(s.badge, bump && s.badgeBump, 't-body-2xs')}>{count > 99 ? '99+' : count}</span>
 export const PageIndicator = ({ children }: { children: ReactNode }) => <span className={cx(s.pageIndicator, 't-overline-sm')}>{children}</span>
 
 /* ── ExpandToggle ── */
@@ -189,13 +195,13 @@ export function ExpandToggle({ expanded, label, onClick }: { expanded: boolean; 
   return (
     <button type="button" aria-expanded={expanded} onClick={onClick} className={cx(s.expandToggle, 't-subtitle-sm')}>
       {label}
-      <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={16} />
+      <Icon name="chevron-down" size={16} className={cx(s.flip, expanded && s.flipped)} />
     </button>
   )
 }
 
 /* ── SummaryRow / Price ── */
-export function SummaryRow({ label, value, variant = 'default', tag, valueClass }: { label: string; value: string; variant?: 'default' | 'total'; tag?: ReactNode; valueClass?: string }) {
+export function SummaryRow({ label, value, variant = 'default', tag, valueClass }: { label: string; value: ReactNode; variant?: 'default' | 'total'; tag?: ReactNode; valueClass?: string }) {
   const total = variant === 'total'
   return (
     <div className={s.summaryRow}>

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { BottomSheet } from '../components/layout'
+import { AnimatedWon } from '../components/motion'
 import { Button, CheckboxMark, Chip, QuantityStepper, SizeOption, Swatch, Textarea } from '../components/ui'
 import type { Product } from '../data/products'
-import { cx, won } from '../lib/format'
+import { cx } from '../lib/format'
 import { useShop } from '../store/useShop'
 import s from './Product.module.css'
 
@@ -92,12 +93,14 @@ export function OptionSheet({ open, product, option, onChange, onClose, onBuy }:
           </span>
           <QuantityStepper value={qty} onChange={setQty} />
         </div>
-        <p className={cx(s.right, 't-price-md c-text')}>{won(product.price * qty)}</p>
+        <p className={cx(s.right, 't-price-md c-text')}>
+          <AnimatedWon value={product.price * qty} />
+        </p>
       </div>
 
       <p className={s.total}>
         <span className="t-body-md c-sub">총 상품 금액 ({qty}개)</span>
-        <span className="t-price-lg c-text">{won(product.price * qty)}</span>
+        <AnimatedWon value={product.price * qty} className="t-price-lg c-text" />
       </p>
     </BottomSheet>
   )

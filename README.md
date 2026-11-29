@@ -39,12 +39,27 @@ src/
   store/useShop.ts        장바구니, 주문서, 배송지 상태 (zustand, localStorage 저장)
   data/products.ts        상품 목업 데이터
   components/             디자인 시스템 컴포넌트 (ui, layout, commerce)
+  components/motion.tsx   모션 도구 (Reveal, AnimatedWon, useExit)
+  components/HeroCarousel.tsx  홈 히어로 슬라이드
   pages/                  화면
 ```
 
 ### 토큰
 
 `tokens.css`의 이름은 Figma Variables의 마지막 경로 이름과 같아요. `color/gray/gray-900` → `--gray-900`, `space/space-gutter` → `--space-gutter`, `button/button-tonal-surface` → `--button-tonal-surface`. 컴포넌트 CSS는 Semantic·Component 토큰만 써요.
+
+### 모션
+
+모션 값은 `tokens.css`의 `--motion-*` 토큰을 써요 (duration, ease, stagger, press-scale). Figma Variables에는 아직 없고 코드에서 추가했어요.
+
+- 홈 히어로: 5초마다 다음 장으로 넘어가요. 좌우로 밀어서 넘길 수 있고, 누르고 있는 동안에는 멈춰요
+- 스크롤 등장: `<Reveal>`로 감싼 영역은 화면에 들어올 때 한 번 올라와요. `stagger`를 주면 자식이 차례로 나타나요
+- 금액: `<AnimatedWon>`은 값이 바뀌면 숫자가 이어서 바뀌어요 (쿠폰 적용, 결제수단 변경, 수량 변경)
+- 누름 반응: 버튼, 칩, 카드는 누르면 살짝 작아져요. 체크박스는 체크가 그려지고, 찜 하트와 장바구니 뱃지는 통 튀어요
+- 바텀시트는 닫힐 때도 내려가는 모션이 있어요 (`useExit`)
+- 기기에서 '동작 줄이기'를 켜면 모션이 거의 없어지고 히어로도 자동으로 넘어가지 않아요
+
+`position: fixed`인 요소(BottomCTA, TabBar, BottomSheet)는 `<Reveal>` 안에 넣지 않아요. 모션 중에 transform이 걸리면 위치 기준이 바뀌어요.
 
 ### 할인 계산
 

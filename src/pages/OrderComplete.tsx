@@ -1,6 +1,7 @@
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { BottomCTA, Page, TopNav } from '../components/layout'
+import { Reveal } from '../components/motion'
 import { Button, SectionGap, SummaryRow, Tag } from '../components/ui'
 import { cx, minusWon, won } from '../lib/format'
 import { useShop } from '../store/useShop'
@@ -39,7 +40,7 @@ export default function OrderComplete() {
 
       <SectionGap />
 
-      <section className={s.result}>
+      <Reveal as="section" stagger delay={420} className={s.result}>
         <h2 className="t-heading-sm c-text">결제 결과</h2>
         <SummaryRow label="상품 금액" value={won(q.subtotal)} />
         <SummaryRow label="쿠폰 할인" value={minusWon(q.couponDiscount)} />
@@ -59,7 +60,7 @@ export default function OrderComplete() {
           <span className="t-heading-lg c-text">{won(order.paidTotal)}</span>
         </p>
         <p className={cx(s.confirm, planned > 0 && !applied ? s.warn : s.ok, 't-body-xs')}>{message}</p>
-      </section>
+      </Reveal>
 
       <BottomCTA>
         <Button block onClick={() => navigate('/')}>

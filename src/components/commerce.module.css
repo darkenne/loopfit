@@ -9,11 +9,13 @@
   background: var(--payment-option-surface);
   box-shadow: inset 0 0 0 1px var(--payment-option-border);
   text-align: left;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), box-shadow var(--motion-duration-base) ease, background-color var(--motion-duration-base) ease;
 }
+.paymentOption:active, .cardItem:active, button.addressCard:active { transform: scale(0.985); }
 .paymentSelected { box-shadow: inset 0 0 0 1.5px var(--payment-option-border-selected); }
 .paymentInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
 .paymentName { display: flex; align-items: center; gap: var(--space-075); }
-.paymentAmount { color: var(--price-text); white-space: nowrap; }
+.paymentAmount { color: var(--price-text); white-space: nowrap; transition: color var(--motion-duration-base) ease; }
 .paymentAmountAccent { color: var(--payment-option-amount-text-accent); }
 
 /* ── CardItem ── */
@@ -29,6 +31,7 @@
   box-shadow: inset 0 0 0 1px var(--border);
   text-align: left;
   scroll-snap-align: start;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), box-shadow var(--motion-duration-base) ease, background-color var(--motion-duration-base) ease;
 }
 .cardItemSelected { box-shadow: inset 0 0 0 1.5px var(--border-selected); }
 .cardArt { position: relative; width: 30px; height: var(--size-600); border-radius: var(--radius-2xs); flex-shrink: 0; }
@@ -43,7 +46,11 @@
   padding: var(--space-175) var(--space-200);
   border-radius: var(--radius-card);
   background: var(--benefit-notice-highlight-surface);
+  animation: noticeIn var(--motion-duration-slow) var(--motion-ease-out) both;
 }
+/* 안내가 새로 뜨면 내려앉고, 아이콘이 통 튀어요 */
+@keyframes noticeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes iconPop { 0% { opacity: 0; transform: scale(0.4); } 100% { opacity: 1; transform: none; } }
 .benefitIcon {
   width: var(--size-400);
   height: var(--size-400);
@@ -54,6 +61,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  animation: iconPop 520ms var(--motion-ease-spring) 120ms both;
 }
 .benefitText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
 
@@ -67,6 +75,7 @@
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--border);
   text-align: left;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), box-shadow var(--motion-duration-base) ease, background-color var(--motion-duration-base) ease;
 }
 .addressSelected { box-shadow: inset 0 0 0 1.5px var(--border-selected); }
 .addressInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-stack-xs); }
@@ -82,7 +91,12 @@
   background: var(--product-card-image-surface);
   overflow: hidden;
 }
-.productImage img { width: 100%; height: 100%; object-fit: cover; }
+.productImage img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--motion-ease-out); }
+/* 누르거나 올리면 사진이 살짝 커져요 */
+.productCard:active .productImage img { transform: scale(1.05); }
+@media (hover: hover) {
+  .productCard:hover .productImage img { transform: scale(1.05); }
+}
 .productBadge { position: absolute; left: var(--space-100); top: var(--space-100); display: inline-flex; }
 .productWish {
   position: absolute;
@@ -99,9 +113,13 @@
   align-items: center;
   justify-content: center;
   color: var(--icon);
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), color var(--motion-duration-base) ease;
 }
+.productWish:active { transform: scale(0.86); }
 .productWishOn { color: var(--icon-critical); }
 .productWishOn svg path { fill: currentColor; }
+.productWishOn svg { animation: heartPop 480ms var(--motion-ease-spring) both; }
+@keyframes heartPop { 0% { transform: scale(0.5); } 55% { transform: scale(1.3); } 100% { transform: none; } }
 .productInfo { display: flex; flex-direction: column; gap: var(--space-stack-xs); }
 .productName { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .productBenefit { display: flex; align-items: center; gap: var(--space-stack-xs); color: var(--price-sale-text); }
@@ -111,7 +129,8 @@
 /* ── ProductRow ── */
 .productRow { display: flex; align-items: center; gap: var(--space-stack-md); height: var(--space-1000); }
 .rank { width: var(--size-150); color: var(--text); flex-shrink: 0; }
-.rowThumb { width: 60px; height: 75px; border-radius: var(--radius-image); background: var(--product-card-image-surface); object-fit: cover; flex-shrink: 0; }
+.rowThumb { width: 60px; height: 75px; border-radius: var(--radius-image); background: var(--product-card-image-surface); object-fit: cover; flex-shrink: 0; transition: transform var(--motion-duration-base) var(--motion-ease-out); }
+.productRow:active .rowThumb { transform: scale(0.94); }
 .rowInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
 .trend { display: inline-flex; align-items: center; gap: var(--space-025); color: var(--text-minimal); }
 .trend svg { color: var(--icon-sub); }
@@ -128,7 +147,10 @@
   background: var(--surface-sub);
   text-align: left;
   scroll-snap-align: start;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out), background-color var(--motion-duration-base) ease;
 }
+.promoCard:active { transform: scale(0.975); background: var(--surface-container); }
 .promoThumb { width: var(--size-700); height: var(--size-700); border-radius: var(--radius-image); object-fit: cover; flex-shrink: 0; }
 .promoText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-025); }
-.promoChevron { color: var(--icon-sub); }
+.promoChevron { color: var(--icon-sub); transition: transform var(--motion-duration-base) var(--motion-ease-out); }
+.promoCard:active .promoChevron { transform: translateX(3px); }

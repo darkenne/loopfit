@@ -24,6 +24,7 @@
 .direct { border-radius: var(--radius-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
 .directRow { display: flex; align-items: center; gap: var(--space-stack-sm); padding: var(--space-175) var(--space-200); }
 .directRow + .directRow { border-top: 1px solid var(--border-sub); }
+.directRow > span > span:last-child { transition: color var(--motion-duration-base) ease; }
 .directRow > span { flex: 1; display: flex; flex-direction: column; gap: var(--space-025); }
 
 /* card picker */
@@ -33,7 +34,8 @@
 /* summary */
 .note { padding: var(--space-150); border-radius: var(--radius-inner); background: var(--benefit-notice-neutral-surface); color: var(--text-sub); }
 .line { height: 1px; background: var(--border); }
-.undo { flex-shrink: 0; }
+.undo { flex-shrink: 0; transition: opacity var(--motion-duration-fast) ease; }
+.undo:active { opacity: 0.5; }
 
 .request { display: flex; flex-direction: column; gap: var(--space-stack-sm); }
 .sheetList { display: flex; flex-direction: column; gap: var(--space-stack-md); }
