@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "docs": "vite --config vite.docs.config.ts",
+    "docs:build": "tsc -b && vite build --config vite.docs.config.ts",
+    "docs:preview": "vite preview --config vite.docs.config.ts"
   },
   "dependencies": {
     "@fontsource/roboto-mono": "^5.1.0",

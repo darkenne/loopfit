@@ -48,7 +48,7 @@ export function Chip({ selected, children, onClick }: { selected?: boolean; chil
 export function CheckboxMark({ checked }: { checked: boolean }) {
   return (
     <span className={cx(s.checkbox, checked && s.checkboxChecked)}>
-      <Icon name="check" size={14} strokeWidth={2.6} />
+      <Icon name="check" size={14} />
     </span>
   )
 }
@@ -154,7 +154,7 @@ export function SizeOption({ selected, disabled, children, onClick }: { selected
 export function InlineNotice({ children, icon = true }: { children: ReactNode; icon?: boolean }) {
   return (
     <p className={cx(s.inlineNotice, 't-body-xs')}>
-      {icon && <Icon name="check" size={14} strokeWidth={2.4} />}
+      {icon && <Icon name="check" size={14} />}
       <span>{children}</span>
     </p>
   )

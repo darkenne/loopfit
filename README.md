@@ -42,6 +42,7 @@ src/
   components/motion.tsx   모션 도구 (Reveal, AnimatedWon, useExit)
   components/HeroCarousel.tsx  홈 히어로 슬라이드
   pages/                  화면
+docs/                     디자인 시스템 문서 사이트 (별도 서버)
 ```
 
 ### 토큰
@@ -70,6 +71,20 @@ src/
 - 토스페이: 12만 원 이상이면 8,000원 할인
 - 네이버페이: 1% 적립 (할인 아님)
 - 금액 조건은 쿠폰·적립금을 뺀 금액으로 판단해요. 그래서 `bestCombo()`는 쿠폰 사용 여부 × 적립금 사용 여부 × 결제수단을 모두 비교해서 가장 싼 조합을 찾아요.
+
+## 디자인 시스템 문서
+
+Foundation과 Component를 정리한 문서 사이트가 `docs/`에 있어요. 쇼핑몰과 같은 저장소지만 서버는 따로 띄워요.
+
+```bash
+npm run docs          # http://localhost:5174
+npm run docs:build    # dist-docs/ 에 정적 파일 생성
+```
+
+- `docs/src/tokens.ts`가 `src/styles/tokens.css`를 그대로 읽어서 표와 색 견본을 만들어요. 토큰을 고치면 문서도 같이 바뀌어요
+- 컴포넌트 미리보기는 `src/components`의 실제 컴포넌트를 그려요. 설명, 속성, 사용 규칙은 Figma `0. Design System` 페이지의 Guide를 옮겼어요 (`docs/src/components/registry.tsx`)
+- 목록의 썸네일은 `docs/src/thumbs.tsx`에 SVG로 있어요
+- Vercel에 올릴 때는 같은 저장소로 프로젝트를 하나 더 만들고 Build Command를 `npm run docs:build`, Output Directory를 `dist-docs`로 바꿔요
 
 ## 배포 (Vercel)
 

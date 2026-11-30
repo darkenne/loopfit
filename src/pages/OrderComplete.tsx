@@ -30,7 +30,7 @@ export default function OrderComplete() {
 
       <section className={s.hero}>
         <span className={s.statusIcon}>
-          <Icon name="check" size={28} strokeWidth={2.5} />
+          <Icon name="check" size={28} />
         </span>
         <div className={s.text}>
           <h2 className="t-heading-lg c-text">주문이 완료됐어요</h2>

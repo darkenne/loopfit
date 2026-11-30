@@ -59,7 +59,7 @@ export function CardItem({ card, selected, onSelect }: { card: OwnedCard; select
 export function BenefitNotice({ variant, title, description, action }: { variant: 'suggestion' | 'applied'; title: string; description?: string; action?: ReactNode }) {
   return (
     <div className={s.benefitNotice}>
-      <span className={cx(s.benefitIcon, 't-subtitle-md')}>{variant === 'applied' ? <Icon name="check" size={16} strokeWidth={2.4} /> : '%'}</span>
+      <span className={cx(s.benefitIcon, 't-subtitle-md')}>{variant === 'applied' ? <Icon name="check" size={16} /> : '%'}</span>
       <div className={s.benefitText}>
         <p className="t-subtitle-md c-text">{title}</p>
         {description && <p className={cx('t-body-xs', variant === 'applied' ? 'c-accent' : 'c-sub')}>{description}</p>}

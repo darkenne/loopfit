@@ -36,7 +36,7 @@ export default function KakaoPay() {
       <header className={s.header}>
         <KakaoPayWordmark height={20} />
         <button type="button" className={s.close} aria-label="닫고 주문서로 돌아가기" onClick={() => navigate(-1)}>
-          <Icon name="close" strokeWidth={1.6} />
+          <Icon name="close" />
         </button>
       </header>
 
@@ -77,7 +77,7 @@ export default function KakaoPay() {
 
       <div className={s.bottom}>
         <button type="button" className={cx(s.payBtn, 't-subtitle-lg')} onClick={() => finish(true)}>
-          <Icon name="check" size={18} strokeWidth={2.2} />
+          <Icon name="check" size={18} />
           {won(q.total)} 결제하기
         </button>
         <p className="t-body-xs c-sub">데모라서 실제 결제나 개인정보 제공은 일어나지 않아요</p>

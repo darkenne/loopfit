@@ -37,7 +37,7 @@ function BestComboCard({ best, onApply }: { best: Best; onApply: () => void }) {
         <SummaryRow variant="total" label="예상 결제 금액" value={<AnimatedWon value={q.total} />} />
       </div>
       <p className={cx(s.condition, 't-body-xs')}>
-        <Icon name="check" size={14} strokeWidth={2.4} />
+        <Icon name="check" size={14} />
         <span>
           {keepsThreshold
             ? `쿠폰·적립금을 써도 ${manwonLabel(m.discount!.min!)} 이상이라 ${m.name} 할인이 유지돼요`

@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react'
 
 /** Figma Local Icons (icon/{name}). 색은 currentColor라 부모의 color 토큰을 따라가요 */
+
+/** 화면에 보이는 선 굵기(px). 아이콘 크기가 달라도 굵기는 같아요 */
+export const ICON_STROKE = 1.5
 const STROKE: Record<string, string> = {
   check: 'M5 12.5L10 17.5L19 7',
   'chevron-right': 'M9 18L15 12L9 6',
@@ -27,19 +30,22 @@ export type IconName = keyof typeof STROKE | keyof typeof FILL
 interface Props {
   name: IconName
   size?: number
+  /** 화면에 보이는 선 굵기(px). 기본은 ICON_STROKE이고, 크기와 상관없이 이 굵기로 그려요 */
   strokeWidth?: number
   className?: string
   style?: CSSProperties
 }
 
-export function Icon({ name, size = 24, strokeWidth, className, style }: Props) {
+export function Icon({ name, size = 24, strokeWidth = ICON_STROKE, className, style }: Props) {
   const fill = FILL[name]
+  // 경로는 24px 격자에 그려져 있어서, 작게 그리면 선도 같이 가늘어져요. 크기에 맞춰 되돌려요
+  const stroke = (strokeWidth * 24) / size
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} style={{ flexShrink: 0, ...style }}>
       {fill ? (
         <path d={fill} fill="currentColor" />
       ) : (
-        <path d={STROKE[name]} stroke="currentColor" strokeWidth={strokeWidth ?? (name === 'check' ? 2 : 1.2)} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={STROKE[name]} stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" />
       )}
     </svg>
   )
