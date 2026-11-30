@@ -61,25 +61,6 @@ export function Home() {
           })}
         </div>
       </section>
-
-      <section className="d-group">
-        <div className="d-group-head">
-          <h2>쓰는 방법</h2>
-        </div>
-        <div style={{ maxWidth: 760 }}>
-          <Bullets
-            items={[
-              <>토큰은 <code>src/styles/tokens.css</code>에 CSS 변수로 있어요. Figma Variables의 마지막 경로 이름과 같아요.</>,
-              <>텍스트 스타일은 <code>.t-heading-lg</code> 같은 클래스로 써요.</>,
-              <>컴포넌트는 <code>src/components</code>의 ui, layout, commerce에 있어요. 이 문서의 미리보기는 그 코드를 그대로 그려요.</>,
-            ]}
-          />
-          <Code>{`import { Button, Tag } from './components/ui'
-
-<Button variant="accent" size="medium">한 번에 적용하기</Button>
-<Tag variant="accentTonal">가장 저렴</Tag>`}</Code>
-        </div>
-      </section>
     </div>
   )
 }
