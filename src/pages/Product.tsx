@@ -42,15 +42,15 @@ function MethodRow({ q, tag, seq }: { q: Quote; tag?: 'usual' | 'cheapest'; seq?
   )
 }
 
-/** Figma 패턴 PriceByMethod — 결제수단별 예상 금액 (접힘: 평소 수단 + 가장 싼 2개) */
+/** Figma 패턴 PriceByMethod — 결제수단별 예상 금액 (접힘: 평소 수단 + 금액이 낮은 간편결제 2개, 늘 3줄) */
 function PriceByMethod({ product }: { product: ProductT }) {
   const [expanded, setExpanded] = useState(false)
   const { usual, top, rest } = useMemo(() => {
     const all = quotesByMethod(product.price, { coupon: false, points: 0 })
     const usual = all.find((q) => q.method.group === 'usual')!
     const easy = sortByTotal(all.filter((q) => q.method.group === 'easy'))
-    const discounted = easy.filter((q) => q.methodDiscount > 0)
-    const top = discounted.slice(0, 2)
+    // 할인이 붙는 수단이 모자라도 늘 2개를 채워요. 조건이 모자란 수단은 남은 금액으로 안내돼요
+    const top = easy.slice(0, 2)
     return { usual, top, rest: easy.filter((q) => !top.includes(q)) }
   }, [product.price])
 
@@ -63,7 +63,7 @@ function PriceByMethod({ product }: { product: ProductT }) {
       <ul style={{ display: 'contents' }}>
         <MethodRow q={usual} tag="usual" />
         {top.map((q, i) => (
-          <MethodRow key={q.method.id} q={q} tag={i === 0 ? 'cheapest' : undefined} />
+          <MethodRow key={q.method.id} q={q} tag={i === 0 && q.methodDiscount > 0 ? 'cheapest' : undefined} />
         ))}
         {expanded && (
           <>
