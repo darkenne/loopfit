@@ -110,7 +110,7 @@ export default function Product() {
       <TopNav />
 
       <div className={s.gallery}>
-        <img src={product.image} alt={product.name} />
+        <img src={product.image} alt={product.name} style={product.imageFocus ? { objectPosition: product.imageFocus } : undefined} />
         <span className={s.galleryIndicator}>
           <PageIndicator>1 / 5</PageIndicator>
         </span>

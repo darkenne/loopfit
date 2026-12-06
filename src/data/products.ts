@@ -11,6 +11,8 @@ export interface Product {
   price: number
   original?: number
   image: string
+  /** 상세 갤러리에서 사진을 자를 때 남길 위치(CSS object-position). 전신 사진처럼 가운데로 자르면 안 되는 사진에만 써요 */
+  imageFocus?: string
   rating: number
   reviews: number
   badge?: 'BEST' | 'NEW'
@@ -32,6 +34,7 @@ export const PRODUCTS: Product[] = [
     price: 108000,
     original: 120000,
     image: img('set'),
+    imageFocus: 'center 15%',
     rating: 4.8,
     reviews: 1204,
     badge: 'BEST',
