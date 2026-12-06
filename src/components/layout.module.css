@@ -117,7 +117,23 @@
 .sheetClosing { pointer-events: none; }
 .sheetClosing .overlay { animation: fadeOut var(--motion-duration-base) ease-in both; }
 .sheetClosing .sheet { animation: slideDown 240ms var(--motion-ease-in-out) both; }
-.sheetHeader { display: flex; flex-direction: column; align-items: center; gap: var(--space-stack-lg); flex-shrink: 0; }
+/* 위로 살짝 끌려 올라올 때 아래가 비지 않게 시트 바탕을 이어 붙여요 */
+.sheet::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: var(--space-600); background: var(--sheet-surface); }
+/* 머리 부분 전체가 끄는 손잡이예요. 시트의 위, 옆 여백까지 잡히도록 넓혀요 */
+.sheetHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-stack-lg);
+  flex-shrink: 0;
+  margin: calc(-1 * var(--space-150)) calc(-1 * var(--space-gutter)) 0;
+  padding: var(--space-150) var(--space-gutter) 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.sheetHeader:active { cursor: grabbing; }
 .handle { width: var(--size-500); height: var(--space-050); border-radius: var(--radius-2xs); background: var(--border); }
 .sheetTitle { align-self: stretch; color: var(--text); }
 .sheetBody { display: flex; flex-direction: column; gap: var(--space-stack-xl); overflow-y: auto; min-height: 0; }

@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { cx } from '../lib/format'
 import { cartCount, useShop } from '../store/useShop'
 import { Icon, type IconName } from './Icon'
-import { useExit } from './motion'
+import { prefersReducedMotion, useExit } from './motion'
 import { Badge } from './ui'
 import s from './layout.module.css'
 
@@ -115,7 +115,81 @@ export function WishButton({ on, onClick }: { on: boolean; onClick: () => void }
   )
 }
 
-/** Figma BottomSheet — SheetHeader + body slot + actions slot. 닫기 버튼 없이 배경을 눌러 닫아요 */
+/** 이만큼 끌어내리거나(px, 시트 높이의 30%까지) 빠르게 내리면(px/ms) 닫혀요 */
+const SHEET_CLOSE_DISTANCE = 140
+const SHEET_CLOSE_VELOCITY = 0.6
+/** 위로는 이만큼만 따라 올라왔다가 돌아가요 (px) */
+const SHEET_PULL_UP_LIMIT = 24
+
+/** 시트 머리 부분(핸들, 제목)을 잡고 끄는 동작. 아래로 끌면 닫히고, 위로 끌면 살짝 따라왔다가 제자리로 돌아가요 */
+function useSheetDrag(open: boolean, onClose: () => void) {
+  const sheetRef = useRef<HTMLElement>(null)
+  const drag = useRef<{ id: number; startY: number; lastY: number; lastT: number; velocity: number } | null>(null)
+
+  // 닫히는 중에 다시 열리면 끌던 흔적을 지워요
+  useEffect(() => {
+    const el = sheetRef.current
+    if (!open || !el) return
+    el.style.animation = ''
+    el.style.transition = ''
+    el.style.transform = ''
+  }, [open])
+
+  const settle = (el: HTMLElement, to: string, ms: number, ease: string) => {
+    el.style.transition = prefersReducedMotion() ? 'none' : `transform ${ms}ms ${ease}`
+    el.style.transform = to
+  }
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLElement>) => {
+    const el = sheetRef.current
+    if (!el || (e.pointerType === 'mouse' && e.button !== 0)) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { id: e.pointerId, startY: e.clientY, lastY: e.clientY, lastT: e.timeStamp, velocity: 0 }
+    // 들어올 때의 애니메이션이 transform을 붙잡고 있어서, 끄는 동안에는 꺼 둬요
+    el.style.animation = 'none'
+    el.style.transition = 'none'
+  }
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLElement>) => {
+    const el = sheetRef.current
+    const d = drag.current
+    if (!el || !d || d.id !== e.pointerId) return
+    if (e.timeStamp > d.lastT) d.velocity = (e.clientY - d.lastY) / (e.timeStamp - d.lastT)
+    d.lastY = e.clientY
+    d.lastT = e.timeStamp
+    const dy = e.clientY - d.startY
+    const y = dy >= 0 ? dy : -Math.min(SHEET_PULL_UP_LIMIT, Math.sqrt(-dy) * 2)
+    el.style.transform = `translateY(${y}px)`
+  }
+
+  const finish = (e: ReactPointerEvent<HTMLElement>, cancelled: boolean) => {
+    const el = sheetRef.current
+    const d = drag.current
+    if (!el || !d || d.id !== e.pointerId) return
+    drag.current = null
+    const dy = e.clientY - d.startY
+    const far = dy > Math.min(SHEET_CLOSE_DISTANCE, el.offsetHeight * 0.3)
+    const fast = d.velocity > SHEET_CLOSE_VELOCITY && dy > SHEET_PULL_UP_LIMIT
+    if (!cancelled && (far || fast)) {
+      settle(el, 'translateY(100%)', 220, 'var(--motion-ease-in-out)')
+      onClose()
+    } else {
+      settle(el, 'translateY(0)', 280, 'var(--motion-ease-out)')
+    }
+  }
+
+  return {
+    sheetRef,
+    handlers: {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp: (e: ReactPointerEvent<HTMLElement>) => finish(e, false),
+      onPointerCancel: (e: ReactPointerEvent<HTMLElement>) => finish(e, true),
+    },
+  }
+}
+
+/** Figma BottomSheet — SheetHeader + body slot + actions slot. 닫기 버튼 없이 배경을 누르거나 머리 부분을 아래로 끌어 닫아요 */
 export function BottomSheet({ open, title, onClose, children, actions, actionsLayout = 'stacked' }: { open: boolean; title: string; onClose: () => void; children: ReactNode; actions?: ReactNode; actionsLayout?: 'stacked' | 'inline' }) {
   useEffect(() => {
     if (!open) return
@@ -129,13 +203,14 @@ export function BottomSheet({ open, title, onClose, children, actions, actionsLa
     }
   }, [open, onClose])
 
+  const { sheetRef, handlers } = useSheetDrag(open, onClose)
   const { mounted, closing } = useExit(open, 260)
   if (!mounted) return null
   return (
     <div className={cx(s.sheetRoot, closing && s.sheetClosing)}>
       <div className={s.overlay} onClick={onClose} aria-hidden="true" />
-      <section className={s.sheet} role="dialog" aria-modal="true" aria-label={title}>
-        <header className={s.sheetHeader}>
+      <section ref={sheetRef} className={s.sheet} role="dialog" aria-modal="true" aria-label={title}>
+        <header className={s.sheetHeader} {...handlers}>
           <span className={s.handle} />
           <h2 className={cx(s.sheetTitle, 't-heading-md')}>{title}</h2>
         </header>
